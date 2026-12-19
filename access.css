@@ -1,0 +1,37 @@
+.locked #app{min-height:100svh}
+.signin{display:grid;place-items:center;min-height:100svh;min-height:100dvh;padding:32px 18px;position:relative;isolation:isolate;background:#090909}
+.signin:before,.signin:after{position:absolute;inset:0;content:"";z-index:-1}
+.signin:before{background:url("assets/orbit.webp") 22% center/cover no-repeat;opacity:.76}
+.signin:after{background:linear-gradient(100deg,#08060420,#08080998 57%,#070709dc),linear-gradient(transparent 35%,#060606b8)}
+.authPanel{width:min(425px,100%);padding:clamp(23px,5vw,39px);border:1px solid #ffffff35;background:linear-gradient(140deg,#ffffff0d,transparent 65%),#0e0e10bb;border-radius:20px;box-shadow:0 25px 85px #0005,inset 0 1px 0 #ffffff0f;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px)}
+.authPanel header,.authPanel header span,.authPanel .exitAuth,.authPanel .viewPass{display:flex;align-items:center}
+.authPanel header{justify-content:space-between;border-bottom:1px solid #ffffff28;padding-bottom:24px;margin-bottom:26px}
+.authPanel header img{width:68px;max-height:42px;object-fit:contain}
+.authPanel header span{font:500 11px var(--technical);letter-spacing:.11em;color:#e8e8ec;gap:8px}
+.authPanel header span:before{content:"";width:6px;height:6px;background:#ff562a;border-radius:50%}
+.authPanel h1{font-size:1.75rem;line-height:1.5;font-weight:840;margin:0 0 4px;letter-spacing:-.03em}
+.authPanel p,.exitAuth{color:#c3c2c3;font-size:.92rem}
+.authPanel label{display:block;color:white;margin:19px 0 6px;font-size:.91rem;font-weight:560}
+.authPanel input{height:51px;width:100%;margin:0;border-radius:9px;padding:0 13px;font:500 16px Manrope,Vazir,sans-serif;background:#06060875;border:1px solid #ffffff34;color:#fff;outline-offset:1px}
+.authPanel input:focus{border-color:var(--hot);outline:2px solid #ff562a33}
+.passwordBox{position:relative}
+#studioPassword{padding-right:50px}
+.viewPass{position:absolute;right:3px;top:3px;width:45px;height:45px;justify-content:center;color:#bbb}
+.viewPass:hover,.exitAuth:hover{color:white}
+#authAlert{color:#ffac91;font-size:.88rem;margin-top:8px}
+#authAlert:empty{display:none}
+.loginSubmit{display:block;width:100%;text-align:center;border-radius:9px;background:white;color:#0c0c0d;font-weight:780;height:49px;margin-top:25px}
+.loginSubmit:hover{background:#ffdfd3}
+.authPanel .exitAuth{gap:7px;justify-content:center;margin:20px auto 0;width:fit-content}
+@media(min-width:950px){.signin{padding-left:42%}}
+@media(max-width:480px){.signin{background-position:20% center}.authPanel header{margin-bottom:20px;padding-bottom:20px}}
+.authPanel .activate{position:relative;margin:20px 0 0;padding:13px 15px;border:1px dashed #ffffff47;background:#ffffff06;border-radius:10px}
+.authPanel .activate label{display:flex;align-items:center;gap:8px;margin:0;font-size:.88rem;color:#ffe4d8;cursor:pointer;overflow-wrap:anywhere}
+.authPanel .activate svg{color:#ff835d}
+.authPanel .activate small{display:block;color:#ceced2;line-height:1.75;font-size:.78rem;margin-top:3px}
+.authPanel .activate input{inset:0;position:absolute;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.authPanel .activate:focus-within,.authPanel .activate:hover{border-color:#ff986a}
+.authPanel .activate.known{display:flex;align-items:center;gap:10px;justify-content:space-between;border:0;border-bottom:1px solid #ffffff25;background:none;padding:0 0 12px;border-radius:0}
+.authPanel .activate.known small{display:none}
+.authPanel .activate.known label{font-size:.77rem;color:#c5c5c7}
+@media(max-height:790px){.signin{padding-block:14px}.authPanel{padding-block:24px}.authPanel header{margin-bottom:13px;padding-bottom:15px}.authPanel label,.authPanel .activate,.authPanel .exitAuth,.loginSubmit{margin-top:14px}}

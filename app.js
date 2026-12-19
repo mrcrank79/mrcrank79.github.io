@@ -27,10 +27,11 @@ const heading=t=>`<h2 class="heading">${t}</h2>`;
 const dur=s=>Number.isFinite(s)?[Math.floor(s/60),Math.floor(s%60)].map(n=>String(n).padStart(2,'0')).join(':'):'00:00';
 let to;
 function toast(text){const el=$('#toast');el.textContent=text;el.classList.add('on');clearTimeout(to);to=setTimeout(()=>el.classList.remove('on'),4000)}
+function textFile(content,name){download(new Blob([content],{type:'text/plain;charset=utf-8'}),name)}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
 async function copy(s){try{await navigator.clipboard.writeText(s);toast(tr('کپی شد','Copied'))}catch{prompt(tr('متن رو کپی کن','Copy this text'),s)}}
 let filter='all',query='',expanded=false,bookmarks=new Set(get(storageKey+'saves',[])),savedOnly=false;
-function brand(){return `<a class="brand" href="${esc(targetHref(data.homeUrl)||'#home')}" aria-label="${txt(data.name)}"><img src="${esc(asset(data.logo)||'assets/logo.svg')}" width="66" height="42" alt=""></a>`}
+function brand(){return `<a class="brand" href="${esc(targetHref(data.homeUrl)||'#home')}" aria-label="${txt(data.name)}"><img src="${esc(asset(data.logo)||'assets/logo.svg?v=ma3')}" width="74" height="28" alt=""></a>`}
 function gradeComparison(){
   if(!enabled('grade')||!enabled('work'))return '';
   const p=data.projects.find(p=>p.id===data.grade);
@@ -58,7 +59,7 @@ function render(){
   document.body.classList.toggle('noTransitions',!enabled('transitions'));
   document.documentElement.lang=tr('fa','en');document.documentElement.dir=tr('rtl','ltr');
   document.documentElement.style.setProperty('--hot',/^#[0-9a-f]{6}$/i.test(data.accent)?data.accent:'#ff562a');
-  $('link[rel=icon]').href=asset(data.logo)||'assets/logo.svg';
+  $('link[rel=icon]').href=asset(data.logo)||'assets/favicon.svg';
   document.title=tx(data.name)+' | '+tx(data.role);
   $('meta[name=description]').content=tx(data.intro);
   const nav={home:['خانه','Home'],work:['نمونه‌کارها','Work'],about:['درباره من','About'],services:['خدمات','Services'],shop:['فروشگاه','Store'],faq:['سوالات متداول','FAQ']};
@@ -68,7 +69,7 @@ function render(){
   const cv=()=>control('cv','cv',ico('download',20)+tr('دانلود رزومه','Download CV'),'pill glass');
   const playable=!!asset(data.reel)&&!reelUrl(data.reel);
   const availability=data.available?tr('آماده همکاری','Available for work'):tr('ظرفیت تکمیل است','Currently booked');
-  const demo=data.demo?tr('نسخه‌ی نمایشی با نام، سوابق و پروژه‌های نمونه','Demo portfolio with illustrative projects and credentials'):'';
+  const demo=data.demo?txt(data.name)+tr(' · نسخهٔ نمایشی با پروژه‌های نمونه',' · Demo portfolio with sample projects'):'';
   app.innerHTML=`
     <header class="wrap mast glass">
       ${brand()}
@@ -121,11 +122,11 @@ function render(){
     ${enabled('faq')&&data.faq.length?`<section id="faq" class="wrap section faq">${heading(tr('سوالات متداول','FAQ'))}<div>${data.faq.map(x=>`<details><summary>${txt(x.name)}${ico('plus')}</summary><p>${txt(x.desc)}</p></details>`).join('')}</div></section>`:''}
     ${enabled('footer')?`<section id="contact" class="wrap section end">
       <h2>${tr('پروژه‌ای توی ذهنته؟','Have a project in mind?')}</h2>
-      <div class="contactRow">${control('contact','brief',ico('send',18)+tr('شروع همکاری','Start a project'),'pill primary')}${enabled('email')?act('email',ico('mail',19)+esc(email(data.email)),'contactCopy','dir="ltr"'):''}${enabled('city')&&tx(data.city)?`<span>${ico('map-pin',18)}${txt(data.city)}</span>`:''}</div>
+      <div class="contactRow">${control('contact','brief',ico('send',18)+tr('شروع همکاری','Start a project'),'pill primary')}${enabled('email')&&email(data.email)?act('email',ico('mail',19)+esc(email(data.email)),'contactCopy','dir="ltr"'):''}${enabled('city')&&tx(data.city)?`<span>${ico('map-pin',18)}${txt(data.city)}</span>`:''}</div>
       ${socialStrip()}
     </section>`:''}
     <footer class="wrap">${brand()}<span>${demo||'© '+new Date().getFullYear()+' '+txt(data.name)}</span>${data.showAdmin!==false?`<a href="#admin">${ico('settings',17)}${tr('مدیریت','Admin')}</a>`:''}</footer>
-    ${preview?act('backAdmin',ico('pencil',18)+tr('پیش‌نمایش · بازگشت به پنل','Preview · Back to admin'),'pill primary backAdmin'):''}
+    ${preview?act('backAdmin',ico('pencil',18)+tr('پیش‌نمایش · بازگشت به پنل','Preview · Back to admin'),'pill primary backAdmin','data-section="'+esc(app.dataset.pane||'overview')+'"'):''}
   `;
   if(playable)initHero();
   initFilm();cartBadges();
@@ -150,14 +151,14 @@ function renderCards(){
 function initHero(){
   const v=$('#inline'),h=$('.hero'),r=$('.timeline input'),b=$('[data-act=play]');
   v.muted=false;
-  const refresh=()=>{$('#elapsed').textContent=dur(v.currentTime);$('#duration').textContent=dur(v.duration);
+  const refresh=()=>{if(!v.isConnected)return;$('#elapsed').textContent=dur(v.currentTime);$('#duration').textContent=dur(v.duration);
     const percent=v.duration?v.currentTime/v.duration:0;r.value=Math.round(percent*1000);
     r.setAttribute('aria-valuetext',dur(v.currentTime));r.parentNode.style.setProperty('--pos',percent*100+'%')};
   v.onloadedmetadata=v.ontimeupdate=v.ondurationchange=refresh;
   v.onplay=v.onpause=()=>{b.innerHTML=ico(v.paused?'play':'pause');b.title=v.paused?tr('پخش','Play'):tr('توقف','Pause');b.setAttribute('aria-label',b.title);h.classList.toggle('playing',!v.paused||v.currentTime>0)};
   v.onended=()=>{v.currentTime=0;h.classList.remove('playing')};
-  v.onvolumechange=()=>{const m=$('[data-act=mute]');if(!m)return;m.innerHTML=ico(v.muted?'volume-x':'volume-2');m.title=v.muted?tr('روشن کردن صدا','Unmute'):tr('قطع صدا','Mute');m.setAttribute('aria-label',m.title)};
-  v.onerror=()=>{if($('.hero.playing'))$('.hero').classList.remove('playing')};
+  v.onvolumechange=()=>{if(!v.isConnected)return;const m=$('[data-act=mute]');if(!m)return;m.innerHTML=ico(v.muted?'volume-x':'volume-2');m.title=v.muted?tr('روشن کردن صدا','Unmute'):tr('قطع صدا','Mute');m.setAttribute('aria-label',m.title)};
+  v.onerror=()=>{if(v.isConnected&&$('.hero.playing'))$('.hero').classList.remove('playing')};
   v.onvolumechange();
   v.onclick=()=>v.paused?startVideo(v):v.pause();
   r.oninput=()=>{if(Number.isFinite(v.duration)){v.currentTime=r.value/1000*v.duration;refresh();if(v.paused)startVideo(v)}};
@@ -201,7 +202,7 @@ function brief(){
     <label>${tr('ایمیل','Email')}<input required dir="ltr" type="email" name="email" maxlength="150" autocomplete="email"></label>
     <label>${tr('نوع پروژه','Service')}<select name="type">${(enabled('services')?data.services:[]).map(s=>'<option>'+txt(s.name)+'</option>').join('')}<option>${tr('سایر','Other')}</option></select></label>
     <label>${tr('توضیح پروژه، زمان و بودجه','Brief, timeline and budget')}<textarea name="brief" rows="4" maxlength="600" required></textarea></label>
-    <p class="help">${data.demo?tr('این آدرس نمونه است. پیش از انتشار، ایمیل واقعی خودت را در پنل جایگزین کن.','Demo address. Replace it in the admin panel before publishing.'):tr('ارسال نهایی در برنامه ایمیل شما انجام می‌شه.','You’ll send the message in your email app.')} <bdi>${esc(data.email)}</bdi></p>
+    <p class="help">${data.email.endsWith('@example.com')?tr('این آدرس نمونه است. پیش از انتشار، ایمیل واقعی خودت را در پنل جایگزین کن.','Demo address. Replace it in the admin panel before publishing.'):tr('ارسال نهایی در برنامه ایمیل شما انجام می‌شه.','You’ll send the message in your email app.')} <bdi>${esc(data.email)}</bdi></p>
     <div class="line"><button class="pill primary">${ico('mail',18)}${tr('باز کردن ایمیل','Open email app')}</button>${act('copyBrief',ico('copy',17)+tr('کپی متن','Copy brief'),'pill glass')}</div>
   </form>`,'brief',title);
   $('#brief').onsubmit=e=>{e.preventDefault();const [s,b]=briefText();location.href='mailto:'+email(data.email)+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)};
@@ -236,7 +237,7 @@ async function resume(){
   group(tr('مهارت‌ها و ابزارها','Skills and software'));if(enabled('services'))line(data.services.map(x=>tx(x.name)).join(tr('، ', ', ')),29);line(data.tools,26);page+=24;
   if(enabled('work')&&data.projects.length){group(tr('نمونه‌کارها','Selected projects'));line(data.projects.slice(0,6).map(p=>tx(p.name)+' ('+p.year+')').join('    ·    '),26)}
   for(const [key,label] of Object.entries(networks))if(enabled('social')&&enabled(key)&&web(data[key]))line(label+'   '+web(data[key]),23,550,'#44444a',true);
-  if(data.demo)line(tr('رزومه‌ی نمونه با اطلاعات فرضی','Sample CV with illustrative credentials'),22,600,'#855244');
+  if(data.demo)line(tr('نمونه‌کارهای این نسخه نمایشی‌اند.','This CV contains sample projects.'),22,600,'#855244');
   addPage();
   const chunks=[],pos=[0];let count=0;
   function push(b){if(typeof b==='string')b=new TextEncoder().encode(b);count+=b.length;chunks.push(b)}
@@ -259,7 +260,7 @@ document.addEventListener('click',e=>{
   if(!b)return;
   const k=b.dataset.act,id=b.dataset.id;
   switch(k){
-    case 'backAdmin':location.hash='admin/'+section;break;
+    case 'backAdmin':location.hash='admin/'+(b.dataset.section||'overview');break;
     case 'menu':toggleMenu(!$('.mast.open'));break;
     case 'lang':lang=1-lang;put(storageKey+'lang',lang);render();break;
     case 'cv':resume();break;

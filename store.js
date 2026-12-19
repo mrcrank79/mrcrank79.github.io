@@ -90,7 +90,7 @@ function showCheckout(){
  else if(provider&&!data.demo){
    finish=`<p class="help">${tr('قیمت و پرداخت نهایی در فروشگاه متصل بررسی می‌شن. فایل‌های رایگان را از همین‌جا بگیر.','Final pricing and payment are handled by the connected store. Collect free items here.')}</p>${anchor(provider,tr('پرداخت در Shopify','Checkout with Shopify'),'pill primary')}`
  }else{
-   const demo=data.demo||(!endpoint()&&/@example\.com$/i.test(data.email));
+   const demo=data.demo||(!endpoint()&&(!email(data.email)||/@example\.com$/i.test(data.email)));
    const label=demo?tr('دانلود سفارش آزمایشی','Download sample order'):endpoint()?tr('ارسال درخواست','Submit inquiry'):tr('باز کردن ایمیل سفارش','Open order email');
    const hint=demo?tr('نسخه آزمایشی است. یک فایل متنی از سفارش می‌گیری. مبلغی کسر و پیامی ارسال نمی‌شه.','Demo checkout creates a text file on this device. No payment or message will be sent.'):tr('برای هماهنگی قیمت و پرداخت، درخواست سفارش بفرست.','Send a request to confirm pricing and arrange payment.');
    finish=`<form id="orderForm"><p class="help">${hint}</p>
@@ -105,7 +105,7 @@ function showCheckout(){
  f.onsubmit=async e=>{
    e.preventDefault();
    const body=orderText(),subject=tr('درخواست سفارش','Order inquiry');
-   if(data.demo||(!endpoint()&&/@example\.com$/i.test(data.email))){
+   if(data.demo||(!endpoint()&&(!email(data.email)||/@example\.com$/i.test(data.email)))){
      textFile(body,'sample-order.txt');f.innerHTML='<h3>'+tr('سفارش آزمایشی آماده شد','Demo order ready')+'</h3><p class="help">'+tr('فایل متنی را در دانلودها ببین. سفارش واقعی ثبت نشده.','Check your downloads. No order was placed.')+'</p>'+act('finishCart',tr('خالی کردن سبد','Empty bag'),'pill glass')
    }else if(endpoint()){
      if(await submitEndpoint(f,subject,body)){put(idStore(),{});cartBadges();$('.editBag',modal)?.remove()}

@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 56"><path fill="#fff" d="M0 51 29 5h13l8 46H37l-4.9-30L14 51Z"/><path fill="#ff582b" d="M19 51l12-19 3 19Z"/><path fill="#fff" d="M46 5h24q17 0 14 15-2 11-14 15l11 16H65L53 31l-1-6h13q6 0 7-5.4T67 15H48Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 100" role="img" aria-labelledby="name">
+  <title id="name">Montaj Ara</title>
+  <path fill="#fff" d="M0 100V0h38l47 50 49-50h42l-62 100V59L82 96 35 46v54Z M121 100 183 0h28l53 100h-40l-11-20h-39l-12 20Z"/>
+  <path fill="#ff562a" d="M188 29v34l25-17Z"/>
+</svg>

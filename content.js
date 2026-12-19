@@ -1,15 +1,15 @@
 window.PORTFOLIO = {
   "grade": "rain",
   "raw": "",
-  "showAdmin": true,
+  "showAdmin": false,
   "logo": "",
   "demo": true,
   "language": "fa",
   "accent": "#ff562a",
   "available": true,
   "name": [
-    "آراد راد",
-    "Arad Rad"
+    "مونتاج آرا",
+    "Montaj Ara"
   ],
   "role": [
     "تدوینگر ویدیو و موشن دیزاینر",
@@ -20,22 +20,22 @@ window.PORTFOLIO = {
     "I shape stories with rhythm, image and sound, from first cut to final frame."
   ],
   "bio": [
-    "من آرادم، تدوینگر و طراح موشن ساکن تهران. برای من، تدوین از شنیدن شروع می‌شه. یک مکث کوتاه قبل از افتادن ضرب یا صدای شهری که هنوز وارد قاب نشده، گاهی بیشتر از چند پلان حرف می‌زنه. روی فیلم‌های کوتاه، موزیک‌ویدیو و کمپین‌های تبلیغاتی کار می‌کنم و به‌صورت ریموت هم همکاری دارم.",
-    "I’m Arad, an editor and motion designer based in Tehran. I start an edit by listening. A pause before the beat or a street heard before it enters the frame can do more than a dozen shots. I cut short films, music videos and campaigns, both locally and remotely."
+    "من تدوینگر و موشن دیزاینرم. وقتی یک پروژه به دستم می‌رسه، اول به صداها گوش می‌دم. گاهی صدای قدم‌ها قبل از عوض شدن نما، یا یک مکث کوتاه قبل از ضرب موسیقی، مسیر تدوین رو مشخص می‌کنه. در مونتاج آرا روی ریتم کات‌ها، حرکت نوشته‌ها و رنگ هر قاب کار می‌کنم تا تصویر و صدا یک قصه تعریف کنن.",
+    "I’m the editor and motion designer behind Montaj Ara. I start by listening. A footstep before a scene change or a breath just ahead of a beat can set the pace of an entire cut. I bring that rhythm into the edit, the way type moves, and the color of each frame."
   ],
   "city": [
-    "تهران، ایران",
-    "Tehran, Iran"
+    "",
+    ""
   ],
   "tools": "Premiere Pro, After Effects, DaVinci Resolve, Photoshop",
-  "email": "arad@example.com",
-  "instagram": "",
+  "email": "",
+  "instagram": "https://www.instagram.com/montajara/",
   "telegram": "",
   "vimeo": "",
   "linkedin": "",
   "cover": "assets/orbit.webp",
-  "portrait": "assets/arad.webp",
-  "reel": "assets/reel.mp4",
+  "portrait": "assets/montajara.webp",
+  "reel": "assets/showreel.mp4",
   "cv": "",
   "projects": [
     {
@@ -377,5 +377,7 @@ window.PORTFOLIO = {
       "variant": "",
       "external": ""
     }
-  ]
+  ],
+  "on_experience": false,
+  "on_instagram": true
 };

@@ -16,7 +16,11 @@ function anchor(href,body,classes='',attrs=''){
 }
 function control(key,op,body,classes,attrs=''){
  if(!enabled(key))return '';
- const href=targetHref(data['to_'+key]);
+ let href=targetHref(data['to_'+key]);
+ if(key==='contact'&&!href&&!endpoint()&&!email(data.email)){
+   href=enabled('instagram')&&web(data.instagram)||enabled('telegram')&&web(data.telegram);
+   if(!href)return '';
+ }
  return href?anchor(href,body,classes,attrs):act(op,body,classes,attrs)
 }
 function socialStrip(){
