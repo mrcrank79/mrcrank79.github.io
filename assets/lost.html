@@ -15,8 +15,6 @@ a:hover{background:var(--accent,#ff582b);color:white}
 hr{border:none;border-bottom:1px solid #444;width:100%;position:relative;margin:2rem 0}
 hr:before{content:"";width:2px;height:24px;background:var(--accent,#ff582b);position:absolute;left:40.4%;top:-10px}
 html[lang=en] [lang=fa],html[lang=fa] [lang=en]{display:none}
-#static{opacity:.055;pointer-events:none;position:fixed;inset:0}
-.noGrain #static{display:none}
 </style>
 </head>
 <body>
@@ -25,18 +23,11 @@ html[lang=en] [lang=fa],html[lang=fa] [lang=en]{display:none}
 <p lang="fa" id="fa404">این فریم پیدا نشد.</p><p lang="en" id="en404">This frame is missing.</p>
 <a href="./" id="back404" data-home=""><span lang="fa">بازگشت به خانه</span><span lang="en">Back home</span></a>
 </main>
-<div id="static" aria-hidden="true"></div>
 <script>
 const a=document.getElementById('back404'),parts=location.pathname.split('/').filter(Boolean);
 const project=location.hostname.endsWith('.github.io')&&parts.length>1?'/'+parts[0]+'/':'/';
 a.href=a.dataset.home||(location.protocol==='file:'?'./index.html':location.pathname.endsWith('/404.html')?'./':project);
 const fa=new FontFace('Vazir','url("'+new URL('assets/vazir.woff2',a.href).href+'")');fa.load().then(f=>document.fonts.add(f)).catch(()=>{});
-const g=document.getElementById('static'),c=document.createElement('canvas');c.width=c.height=180;
-if(document.body.dataset.grain)g.style.opacity=Number(document.body.dataset.grain)/100;
-const ct=c.getContext('2d'),im=ct.createImageData(180,180);
-for(let i=0;i<im.data.length;i+=4){im.data[i]=im.data[i+1]=im.data[i+2]=Math.random()*255;im.data[i+3]=255}
-ct.putImageData(im,0,0);g.style.backgroundImage='url('+c.toDataURL()+')';
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.body.classList.contains('noGrain'))setInterval(()=>{if(!document.hidden)g.style.backgroundPosition=Math.random()*180+'px '+Math.random()*180+'px'},1000/(Number(document.body.dataset.rate)||12));
 </script>
 </body>
 </html>

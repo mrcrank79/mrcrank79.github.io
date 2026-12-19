@@ -39,7 +39,7 @@ function storefront(){
      <p>${txt(p.desc)}</p>
      <div class="productActions">${productAction(p)}</div>
    </article>`).join('')}</div>
-   ${data.demo?'<p class="storeHint">'+tr('محصولات قیمت‌دار نمایشی‌اند. فایل‌های رایگان رو می‌تونی دانلود و در تدوین استفاده کنی.','Priced items are examples. The free downloads are ready to use in your edits.')+'</p>':''}
+   ${data.demo&&stock().some(p=>Number(p.price)>0)?'<p class="storeHint">'+tr('محصولات قیمت‌دار نمایشی‌اند. فایل‌های رایگان رو می‌تونی دانلود و در تدوین استفاده کنی.','Priced items are examples. The free downloads are ready to use in your edits.')+'</p>':''}
  </section>`
 }
 function showProduct(p){

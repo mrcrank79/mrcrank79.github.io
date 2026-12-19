@@ -1,5 +1,5 @@
 'use strict';
-// Shared components and motion preferences, independent of the editor.
+// Shared components for the public portfolio.
 const networkLabels={instagram:'Instagram',youtube:'YouTube',telegram:'Telegram',vimeo:'Vimeo',linkedin:'LinkedIn',custom:'Website'};
 const socialGlyph={
   instagram:'<rect x="2.4" y="2.4" width="19.2" height="19.2" rx="5.6"/><circle cx="12" cy="12" r="4.55"/><circle cx="17.9" cy="6.3" r="1.27" fill="currentColor" stroke="none"/>',
@@ -25,98 +25,49 @@ function control(key,op,body,classes,attrs=''){
 }
 function socialStrip(){
  if(!enabled('social'))return '';
- const items=Object.keys(networkLabels).filter(k=>enabled(k)&&(web(data[k])||(data.demo&&['telegram','youtube','instagram'].includes(k))));
+ const items=Object.keys(networkLabels).filter(k=>enabled(k)&&web(data[k]));
  if(!items.length)return '';
  return '<div class="networkStrip'+(items.length>3?' compact':'')+'" dir="ltr">'+items.map(k=>{
    const name=esc(k==='custom'?data.customName||'Website':networkLabels[k]);
    const body=glyph(k)+'<span>'+name+'</span>';
-   return web(data[k])?anchor(web(data[k]),body,'network','aria-label="'+name+'"'):act('unlinked',body,'network','aria-label="'+name+'" title="'+tr('لینک نمونه','Demo link')+'"')
+   return anchor(web(data[k]),body,'network','aria-label="'+name+'"')
  }).join('<span class="hair" aria-hidden="true"></span>')+'</div>'
 }
 function introLine(){
- return `<div class="wrap heroBase">${socialStrip()}<div class="movieControls">
- ${enabled('grain')||enabled('background')&&asset(data.background)||enabled('tilt')||enabled('transitions')?act('motion','','motionToggle','dir="ltr"'):''}
- </div></div>`
+ const strip=socialStrip();
+ return strip?'<div class="wrap heroBase">'+strip+'</div>':''
 }
-function bgMovie(){
- if(!enabled('background')||!asset(data.background))return '';
- return `<video id="ambient" class="backdrop" muted loop playsinline preload="none" data-src="${esc(asset(data.background))}" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>`
+
+function collaborations(){
+ if(!enabled('collaborations'))return '';
+ const profiles=(data.collaborations||[]).filter(x=>!x.hidden&&web(x.link));
+ if(!profiles.length)return '';
+ const cards=profiles.map(p=>{
+   const link=web(p.link),url=new URL(link);
+   const handle=/^(www\.)?instagram\.com$/i.test(url.hostname)?url.pathname.split('/').filter(Boolean)[0]:null;
+   const id=handle?'@'+handle:url.hostname;
+   const mark=p.mark||tx(p.name).slice(0,2);
+   const alt=txt(p.name)+' · '+esc(id);
+   const avatar=asset(p.avatar),header=asset(p.header);
+   const body=header?
+     `<img class="profileShot" src="${esc(header)}" loading="lazy" alt="${alt}">`:
+     `<span class="profileBar" dir="ltr">${handle?glyph('instagram'):ico('globe',17)}<bdi>${esc(id)}</bdi><svg aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+      <span class="profileBody" dir="ltr"><span class="profileAvatar" aria-hidden="true">${avatar?'<img loading="lazy" alt="" src="'+esc(avatar)+'">':'<b>'+esc(mark)+'</b>'}</span>
+      <span class="profileCopy"><strong dir="auto">${txt(p.name)}</strong>${tx(p.desc)?'<small dir="auto">'+txt(p.desc)+'</small>':''}</span></span>`;
+   return anchor(link,body,'profileLink'+(header?' hasShot':''),'aria-label="'+alt+'"')
+ }).join('');
+ return `<section id="collaborations" class="wrap section collaborators" aria-labelledby="collabTitle">
+   <h2 class="heading" id="collabTitle">${tr('همکاری‌ها','Collaborations')}</h2>
+   <div class="profileGrid">${cards}</div>
+ </section>`
 }
-const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let running=get(storageKey+'motion',!reduceMotion.matches&&!navigator.connection?.saveData);
-let grainTimer,observer,watchHero,transitionWatch;
-function stopFilm(){
- clearInterval(grainTimer);
- observer?.disconnect();transitionWatch?.disconnect();watchHero?.disconnect();
- $('#ambient')?.pause();$('#grain')?.remove();
- document.body.classList.remove('freeze');
+function notes(){
+ if(!enabled('notes')||!data.notes?.length)return '';
+ return `<section id="notes" class="wrap section tips">${heading(tr('نکته‌های تدوین','Editing notes'))}<div class="noteGrid">${data.notes.map((o,i)=>`<article><span dir="ltr">${String(i+1).padStart(2,'0')}</span><h3>${txt(o.name)}</h3><p>${txt(o.desc)}</p></article>`).join('')}</div></section>`
 }
-// Use a small repeating alpha texture. The canvas stays at a fixed resolution on 4K displays.
-function createNoise(strength){
- const c=document.createElement('canvas');c.width=244;c.height=244;
- const ctx=c.getContext('2d'),im=ctx.createImageData(244,244);
- const pixels=new Uint32Array(im.data.buffer);
- for(let i=0;i<pixels.length;i++){
-    const v=Math.round(255*Math.random());pixels[i]=0xff000000|v*65793
- }
- ctx.putImageData(im,0,0);
- const layer=document.createElement('div');layer.id='grain';layer.setAttribute('aria-hidden','true');
- layer.style.backgroundImage='url('+c.toDataURL()+')';layer.style.opacity=String(Math.max(0,Math.min(12,strength))/100);
- document.body.append(layer);
- return layer
-}
-function refreshMotion(){
- const btn=$('.motionToggle');document.body.classList.toggle('freeze',!running);
- if(btn){
-   btn.innerHTML=`<span class="motionDisc">${ico(running?'pause':'play',13)}</span><span>${running?'MOTION ON':'MOTION OFF'}</span>`;
-   btn.title=running?tr('توقف حرکت و نویز','Pause motion'):tr('فعال کردن حرکت و نویز','Enable motion');
-   btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed',String(running));
- }
- const layer=$('#grain'),hero=$('.hero'),video=$('#ambient');
- clearInterval(grainTimer);
- if(!hero)return;
- const show=running&&!document.hidden&&!modal.open&&!hero.classList.contains('playing');
- if(layer&&show){
-   const rate=Math.min(20,Math.max(4,Number(data.grainRate)||12));
-   grainTimer=setInterval(()=>{layer.style.backgroundPosition=(Math.random()*244|0)+'px '+(Math.random()*244|0)+'px'},1000/rate)
- }
- if(!video)return;
- if(show&&hero.getBoundingClientRect().bottom>0){
-   if(!video.getAttribute('src'))video.src=video.dataset.src;
-   video.muted=true;video.play().catch(()=>{});
- }else video.pause()
-}
-function initFilm(){
- if(enabled('grain'))createNoise(Number(data.grainStrength??6));
- const v=$('#ambient');
- if(v){v.onplaying=()=>v.classList.add('ready');v.onerror=()=>v.classList.remove('ready')}
- const hero=$('.hero');
- observer=new IntersectionObserver(refreshMotion);observer.observe(hero);
- watchHero=new MutationObserver(refreshMotion);watchHero.observe(hero,{attributes:true,attributeFilter:['class']});watchHero.observe(modal,{attributes:true,attributeFilter:['open']});
- refreshMotion();
- if(running&&enabled('transitions')&&'IntersectionObserver' in window){
-    transitionWatch=new IntersectionObserver(entries=>entries.forEach(({isIntersecting,target})=>{if(isIntersecting){target.classList.add('entered');transitionWatch.unobserve(target)}}),{rootMargin:'0px 0px 60px'});
-    $$('.section:not(#work)').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('await');transitionWatch.observe(el)}})
- }
-}
-document.addEventListener('visibilitychange',()=>{if($('.hero'))refreshMotion()});
-reduceMotion.addEventListener('change',e=>{if(e.matches){running=false;if($('.hero'))refreshMotion()}});
-function tiltEvent(e){
- if(!running||!enabled('tilt')||e.pointerType!=='mouse')return;
- const card=e.target.closest('.poster,.shopImage,.portrait');if(!card)return;
- const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
- card.style.transform='perspective(900px) rotateX('+(-8*y).toFixed(2)+'deg) rotateY('+(8*x).toFixed(2)+'deg) translateZ(5px)';
- card.style.setProperty('--mx',(x+.5)*100+'%');card.style.setProperty('--my',(y+.5)*100+'%');
- if(!card.classList.contains('tilting')){
-   card.classList.add('tilting');card.addEventListener('pointerleave',()=>{card.style.removeProperty('transform');card.classList.remove('tilting')},{once:true})
- }
-}
-app.addEventListener('pointermove',tiltEvent,{passive:true});
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;
  switch(b.dataset.act){
-   case 'motion':running=!running;put(storageKey+'motion',running);refreshMotion();break;
-   case 'unlinked':toast(tr('در نسخه نمایشی لینک تنظیم نشده. از مدیریت، بخش راه‌های ارتباط را باز کن.','Demo link. Add a URL in Admin → Contact.'));break;
    case 'zoomPhoto':$('#modal .media').classList.toggle('zoomed');b.setAttribute('aria-pressed',String($('#modal .media').classList.contains('zoomed')));break;
  }
 });

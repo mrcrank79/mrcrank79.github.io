@@ -10,7 +10,7 @@
     s.src=path;s.onload=()=>resolve();s.onerror=()=>{s.remove();reject(new Error('Resource unavailable'))};
     document.head.append(s);
   });
-  const releaseDigest='060ce2d45986f1637e4a7623b5d8a99896b78a5594250928fb02189fdb544b8b';
+  const releaseDigest='80b2633675580e16f83a5c793281483035c4585d0eca2daaad69115acbd0eaac';
   const activationName='montajara-studio:'+releaseDigest;
   function packageData(raw){
     if(raw.length>1024*1024)return null;
@@ -35,7 +35,7 @@
   function lock(target='#admin'){
     if(!active)return;
     active=false;privateRoute=null;clearTimeout(timer);detach?.();
-    stopFilm();modal.close();modal.replaceChildren();app.replaceChildren();
+    modal.close();modal.replaceChildren();app.replaceChildren();
     history.replaceState(null,'',location.pathname+target);
     location.reload();
   }
@@ -48,7 +48,7 @@
   function login(){
     if($('#studioLogin'))return;
     if(modal.open)modal.close();
-    stopFilm();
+
     document.documentElement.lang='fa';document.documentElement.dir='rtl';
     document.title='ورود به مدیریت | '+original.name[0];
     document.body.className='locked';
@@ -63,7 +63,7 @@
           <div class="activate">
             <label for="studioFile" id="filePrompt">${ico('archive',16)}<span>انتخاب فایل فعال‌سازی</span></label>
             <input id="studioFile" type="file" accept=".json,application/json" aria-describedby="fileNote">
-            <small id="fileNote">بار اول در این مرورگر، فایل خصوصی پنل را انتخاب کن.</small>
+            <small id="fileNote">بار اول در این مرورگر، فایل خصوصی پنل نسخهٔ ۴ را انتخاب کن.</small>
           </div>
           <label for="studioUser">نام کاربری</label>
           <input id="studioUser" type="text" name="username" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="100" required>
@@ -113,7 +113,7 @@
         invalid=true;
         const payload=await unlock(box,user.value,pass.value);
         invalid=false;
-        if(!await verified(payload)){message.textContent='این فایل با نسخه فعلی پنل سازگار نیست.';return}
+        if(!await verified(payload)){message.textContent='برای این نسخه، فایل Montaj-Ara-Studio-v4.json را انتخاب کن.';return}
         if(!form.isConnected||!wantsStudio())return;
         if(file){
           try{localStorage.setItem(activationName,JSON.stringify(box))}
@@ -152,7 +152,7 @@
       data=original;preview=false;
       lang=(enabled('lang')?get(storageKey+'lang',data.language):data.language)==='en'?1:0;
       filter='all';query='';savedOnly=false;expanded=false;render();
-      if(['#home','#work','#about','#services','#color','#shop','#faq','#contact'].includes(location.hash))
+      if(['#home','#collaborations','#notes','#work','#about','#services','#color','#shop','#faq','#contact'].includes(location.hash))
         document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
     }
     if(location.hash.startsWith('#p/')&&enabled('work')){

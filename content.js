@@ -12,16 +12,16 @@ window.PORTFOLIO = {
     "Montaj Ara"
   ],
   "role": [
-    "تدوینگر ویدیو و موشن دیزاینر",
-    "Video Editor & Motion Designer"
+    "تدوینگر ویدیو",
+    "Video Editor"
   ],
   "intro": [
-    "از اولین کات تا آخرین فریم، قصه‌ت رو با تصویر و صدا روایت می‌کنم.",
-    "I shape stories with rhythm, image and sound, from first cut to final frame."
+    "ریلز، ویدیوی تبلیغاتی و محتوای آموزشی تدوین می‌کنم.",
+    "I edit reels, commercials and educational videos."
   ],
   "bio": [
-    "من تدوینگر و موشن دیزاینرم. وقتی یک پروژه به دستم می‌رسه، اول به صداها گوش می‌دم. گاهی صدای قدم‌ها قبل از عوض شدن نما، یا یک مکث کوتاه قبل از ضرب موسیقی، مسیر تدوین رو مشخص می‌کنه. در مونتاج آرا روی ریتم کات‌ها، حرکت نوشته‌ها و رنگ هر قاب کار می‌کنم تا تصویر و صدا یک قصه تعریف کنن.",
-    "I’m the editor and motion designer behind Montaj Ara. I start by listening. A footstep before a scene change or a breath just ahead of a beat can set the pace of an entire cut. I bring that rhythm into the edit, the way type moves, and the color of each frame."
+    "من تدوینگر مونتاج آرا هستم. معمولاً با صدا شروع می‌کنم. گاهی صدای قدم‌ها قبل از عوض شدن نما یا مکث کوتاه قبل از ضرب موسیقی، ریتم کل ویدیو رو مشخص می‌کنه. از انتخاب نماها تا اصلاح رنگ و میکس صدا، روی همین جزئیات کار می‌کنم.",
+    "I’m the video editor behind Montaj Ara. I usually start with sound. A footstep before a scene change or a breath just ahead of a beat can set the pace of an entire edit. I carry that rhythm through shot selection, color grading and the final mix."
   ],
   "city": [
     "",
@@ -33,7 +33,7 @@ window.PORTFOLIO = {
   "telegram": "",
   "vimeo": "",
   "linkedin": "",
-  "cover": "assets/orbit.webp",
+  "cover": "assets/montajara-cover.webp",
   "portrait": "assets/montajara.webp",
   "reel": "assets/showreel.mp4",
   "cv": "",
@@ -232,12 +232,12 @@ window.PORTFOLIO = {
     },
     {
       "name": [
-        "موشن دیزاین",
-        "Motion design"
+        "تدوین ریلز",
+        "Reels"
       ],
       "desc": [
-        "تیتراژ، تایپوگرافی متحرک و انیمیشن لوگو با طراحی متناسب با هویت بصری پروژه.",
-        "Custom titles, kinetic type and logo animation that match your visual identity."
+        "انتخاب لحظه‌های کلیدی، زیرنویس خوانا و قاب‌بندی عمودی برای اینستاگرام.",
+        "Short vertical edits with carefully selected moments and legible captions for Instagram."
       ]
     },
     {
@@ -312,12 +312,9 @@ window.PORTFOLIO = {
   "on_shopify": false,
   "shopDomain": "",
   "currency": "IRT",
-  "grainStrength": 6,
-  "grainRate": 12,
-  "background": "assets/embers.mp4",
   "shopTitle": [
-    "فروشگاه تدوین",
-    "Editing assets"
+    "فایل‌های رایگان تدوین",
+    "Free editing assets"
   ],
   "lostTitle": [
     "این فریم پیدا نشد.",
@@ -359,25 +356,108 @@ window.PORTFOLIO = {
       "file": "assets/foley.zip",
       "variant": "",
       "external": ""
-    },
-    {
-      "id": "titles",
-      "name": [
-        "طراحی تیتراژ سفارشی",
-        "Custom title design"
-      ],
-      "desc": [
-        "طراحی یک تیتراژ کوتاه هماهنگ با ریتم و هویت فیلم.",
-        "A custom opening title designed around the pace and identity of your film."
-      ],
-      "cover": "assets/amber.webp",
-      "format": "MOTION / MP4",
-      "price": "590000",
-      "file": "",
-      "variant": "",
-      "external": ""
     }
   ],
   "on_experience": false,
-  "on_instagram": true
+  "on_instagram": true,
+  "on_transitions": false,
+  "on_nav_faq": false,
+  "on_cart": false,
+  "on_collaborations": true,
+  "collaborations": [
+    {
+      "name": [
+        "AxiproME",
+        "AxiproME"
+      ],
+      "desc": [
+        "",
+        ""
+      ],
+      "mark": "AX",
+      "link": "https://www.instagram.com/axiprome/",
+      "avatar": "",
+      "header": "",
+      "hidden": false
+    },
+    {
+      "name": [
+        "AuzSeek",
+        "AuzSeek"
+      ],
+      "desc": [
+        "",
+        ""
+      ],
+      "mark": "Au",
+      "link": "https://www.instagram.com/auzseek/",
+      "avatar": "",
+      "header": "",
+      "hidden": false
+    },
+    {
+      "name": [
+        "گالری تقی‌پور",
+        "Taghipoor Gallery"
+      ],
+      "desc": [
+        "",
+        ""
+      ],
+      "mark": "TG",
+      "link": "https://www.instagram.com/taghipoor__gallery/",
+      "avatar": "",
+      "header": "",
+      "hidden": false
+    },
+    {
+      "name": [
+        "دکتر مهوش کریمی‌دخت",
+        "Dr. Mahvash Karimidokht"
+      ],
+      "desc": [
+        "",
+        ""
+      ],
+      "mark": "MK",
+      "link": "https://www.instagram.com/dr.mahvash.karimidokht/",
+      "avatar": "",
+      "header": "",
+      "hidden": false
+    }
+  ],
+  "notes": [
+    {
+      "name": [
+        "چطور صدای دو نما رو به هم وصل کنیم؟",
+        "How can sound connect two shots?"
+      ],
+      "desc": [
+        "وقتی از خیابون به کافه کات می‌زنی، صدای کافه رو چند فریم زودتر از تصویرش شروع کن. به این روش J-cut می‌گن. با هدفون گوش کن و نقطهٔ شروع صدا رو جابه‌جا کن تا ورود به فضای تازه طبیعی به نظر بیاد.",
+        "Start the sound of a café a few frames before cutting from the street to the interior. This is a J-cut. Listen on headphones and nudge the audio until the transition feels natural."
+      ]
+    },
+    {
+      "name": [
+        "برای ریلز، زیرنویس رو کجای تصویر بذاریم؟",
+        "Where should captions sit in a reel?"
+      ],
+      "desc": [
+        "یه فریم از ویدیو رو روی گوشی باز کن. متن رو از لبهٔ پایین و ردیف دکمه‌های سمت راست فاصله بده. زیرنویس رو در حد یک یا دو خط نگه دار و قبل از انتشار، یک بار ویدیو رو بی‌صدا ببین.",
+        "Preview a frame on your phone. Keep captions clear of the bottom bar and the buttons on the right. Stick to one or two lines and watch the edit once with the sound off."
+      ]
+    },
+    {
+      "name": [
+        "پریست رنگ رو چه زمانی اعمال کنیم؟",
+        "When should I apply a creative LUT?"
+      ],
+      "desc": [
+        "اول نور و تراز سفیدی هر نما رو تنظیم کن. اگر فایل با پروفایل Log ضبط شده، با تبدیل مناسب دوربین اون رو به فضای رنگی مورد نظر برسون. بعد پریست متناسب با همون فضا رو اعمال کن و شدت اون رو روی رنگ پوست بسنج.",
+        "Balance exposure and white balance first. For Log footage, use the appropriate camera transform for your target space. Apply a creative LUT designed for that space and check its strength against skin tones."
+      ]
+    }
+  ],
+  "on_notes": true,
+  "on_nav_notes": false
 };

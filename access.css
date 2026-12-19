@@ -1,7 +1,7 @@
 .locked #app{min-height:100svh}
 .signin{display:grid;place-items:center;min-height:100svh;min-height:100dvh;padding:32px 18px;position:relative;isolation:isolate;background:#090909}
 .signin:before,.signin:after{position:absolute;inset:0;content:"";z-index:-1}
-.signin:before{background:url("assets/orbit.webp") 22% center/cover no-repeat;opacity:.76}
+.signin:before{background:radial-gradient(ellipse at 25% 30%,#28282b,transparent 60%);opacity:.86}
 .signin:after{background:linear-gradient(100deg,#08060420,#08080998 57%,#070709dc),linear-gradient(transparent 35%,#060606b8)}
 .authPanel{width:min(425px,100%);padding:clamp(23px,5vw,39px);border:1px solid #ffffff35;background:linear-gradient(140deg,#ffffff0d,transparent 65%),#0e0e10bb;border-radius:20px;box-shadow:0 25px 85px #0005,inset 0 1px 0 #ffffff0f;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px)}
 .authPanel header,.authPanel header span,.authPanel .exitAuth,.authPanel .viewPass{display:flex;align-items:center}

@@ -53,7 +53,6 @@ function gradeComparison(){
   </section>`
 }
 function render(){
-  stopFilm();
   document.body.className=preview?'preview':'';
   document.body.classList.toggle('noRules',!enabled('rules'));
   document.body.classList.toggle('noTransitions',!enabled('transitions'));
@@ -62,7 +61,7 @@ function render(){
   $('link[rel=icon]').href=asset(data.logo)||'assets/favicon.svg';
   document.title=tx(data.name)+' | '+tx(data.role);
   $('meta[name=description]').content=tx(data.intro);
-  const nav={home:['خانه','Home'],work:['نمونه‌کارها','Work'],about:['درباره من','About'],services:['خدمات','Services'],shop:['فروشگاه','Store'],faq:['سوالات متداول','FAQ']};
+  const nav={home:['خانه','Home'],collaborations:['همکاری‌ها','Clients'],work:['نمونه‌کارها','Work'],about:['درباره من','About'],services:['خدمات','Services'],shop:stock().some(p=>Number(p.price)>0)?['فروشگاه','Store']:['فایل‌ها','Files'],notes:['نکته‌های تدوین','Notes'],faq:['سوالات متداول','FAQ']};
   const visible=Object.keys(nav).filter(k=>enabled('nav_'+k)&&(targetHref(data['to_nav_'+k])||enabled(k)&&(k==='work'?data.projects.length:k==='shop'?stock().length:!Array.isArray(data[k])||data[k].length)));
   const links=visible.map(k=>anchor(targetHref(data['to_nav_'+k])||'#'+k,txt(nav[k]))).join('');
   const cta=control('contact','brief',tr('تماس با من','Contact'),'pill contactBtn');
@@ -77,10 +76,9 @@ function render(){
       <div class="actions">${cta}${cartIcon()}${enabled("lang")?act('lang',ico('globe',19)+tr('EN','فا'),'lang','aria-label="'+tr('English','فارسی')+'"'):''}${tool('menu','menu',tr('منو','Menu'),'burger','aria-controls="menu" aria-expanded="false"')}</div>
     </header>
     <section id="home" class="hero">
-      <img class="backdrop" src="${esc(asset(data.cover))}" alt="" fetchpriority="high">
-      ${bgMovie()}
+      <img class="backdrop" src="${esc(asset(data.cover))}" alt="${txt(data.name)}" fetchpriority="high">
       <div class="shading"></div>
-      ${playable?'<video id="inline" playsinline preload="metadata" src="'+esc(asset(data.reel))+'"></video>':''}
+      ${playable?'<video id="inline" playsinline preload="none" src="'+esc(asset(data.reel))+'"></video>':''}
       <div class="wrap stage"><div class="intro">
         <div ${enabled('available')?'':'hidden'} class="status ${data.available?'':'busy'}">${availability}</div>
         <h1 class="${tx(data.name).length>12?'long':''}">${txt(data.name)}<i></i></h1>
@@ -98,6 +96,7 @@ function render(){
          ${tool('mute','volume-x',tr('روشن کردن صدا','Unmute'))}${tool('expand','maximize',tr('تمام صفحه','Fullscreen'))}
       </div>`:''}
     </section>
+    ${collaborations()}
     ${enabled('work')&&data.projects.length?`<section id="work" class="wrap section">
       <div class="worktop">${heading(tr('منتخب کارها','Selected work'))}
         <div class="workTools"><div class="filters" ${enabled('filters')?'':'hidden'}>${Object.keys(cats).filter(k=>k==='all'||data.projects.some(p=>p.cat===k)).map(k=>act('filter',txt(cats[k]),'chip','data-key="'+k+'"')).join('')}</div>
@@ -119,6 +118,7 @@ function render(){
     ${enabled('services')&&data.services.length?`<section id="services" class="wrap section">${heading(tr('خدمات من','Services'))}<div class="services">${data.services.map((x,i)=>`<article class="glass">${ico(['clapperboard','layers-3','palette','audio-lines'][i%4],32)}<h3>${txt(x.name)}</h3><p>${txt(x.desc)}</p></article>`).join('')}</div></section>`:''}
     ${gradeComparison()}
     ${storefront()}
+    ${notes()}
     ${enabled('faq')&&data.faq.length?`<section id="faq" class="wrap section faq">${heading(tr('سوالات متداول','FAQ'))}<div>${data.faq.map(x=>`<details><summary>${txt(x.name)}${ico('plus')}</summary><p>${txt(x.desc)}</p></details>`).join('')}</div></section>`:''}
     ${enabled('footer')?`<section id="contact" class="wrap section end">
       <h2>${tr('پروژه‌ای توی ذهنته؟','Have a project in mind?')}</h2>
@@ -129,7 +129,7 @@ function render(){
     ${preview?act('backAdmin',ico('pencil',18)+tr('پیش‌نمایش · بازگشت به پنل','Preview · Back to admin'),'pill primary backAdmin','data-section="'+esc(app.dataset.pane||'overview')+'"'):''}
   `;
   if(playable)initHero();
-  initFilm();cartBadges();
+  cartBadges();
   const compare=$('.compare input');if(compare)compare.oninput=()=>compare.parentElement.style.setProperty('--split',compare.value+'%');
   if($('#cards')){renderCards();$('.searchbox input').oninput=e=>{query=e.target.value;expanded=false;renderCards()}}
   scrollState();
@@ -234,6 +234,7 @@ async function resume(){
   line(tx(data.bio),29);page+=25;
   function group(title){if(page>1510)addPage();line(title,35,900,'#b63a1c')}
   if(enabled('experience')&&data.experience.length){group(tr('سوابق کاری','Experience'));for(const x of data.experience){if(page>1550)addPage();line(tx(x.name)+'    |    '+tx(x.date),31,800);line(tx(x.desc),27);page+=16}}
+  if(enabled('collaborations')&&data.collaborations?.some(o=>!o.hidden)){group(tr('همکاری‌ها','Collaborations'));line(data.collaborations.filter(o=>!o.hidden).map(o=>tx(o.name)).join('    ·    '),27);page+=24}
   group(tr('مهارت‌ها و ابزارها','Skills and software'));if(enabled('services'))line(data.services.map(x=>tx(x.name)).join(tr('، ', ', ')),29);line(data.tools,26);page+=24;
   if(enabled('work')&&data.projects.length){group(tr('نمونه‌کارها','Selected projects'));line(data.projects.slice(0,6).map(p=>tx(p.name)+' ('+p.year+')').join('    ·    '),26)}
   for(const [key,label] of Object.entries(networks))if(enabled('social')&&enabled(key)&&web(data[key]))line(label+'   '+web(data[key]),23,550,'#44444a',true);
