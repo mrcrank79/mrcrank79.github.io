@@ -70,7 +70,7 @@ function render(){
   const availability=data.available?tr('آماده همکاری','Available for work'):tr('ظرفیت تکمیل است','Currently booked');
   const demo=data.demo?txt(data.name)+tr(' · نسخهٔ نمایشی با پروژه‌های نمونه',' · Demo portfolio with sample projects'):'';
   app.innerHTML=`
-    ${enabled('noise')?'<div id="staticNoise" aria-hidden="true"></div>':''}
+    ${enabled('noise')?'<div id="staticNoise" class="grainLayer" data-grain="page" aria-hidden="true"></div>':''}
     <header class="wrap mast glass">
       ${brand()}
       <nav id="menu">${links}</nav>
@@ -80,6 +80,7 @@ function render(){
       <div class="heroArt" aria-hidden="true">
         <img class="backdrop" src="${esc(data.cover==="assets/montajara-cover.webp"?data.cover+"?v=ma5":asset(data.cover))}" alt="" fetchpriority="high">
         <div class="shading"></div>
+        ${enabled('noise')&&enabled('coverNoise')?'<div id="coverNoise" class="grainLayer" data-grain="cover"></div>':''}
       </div>
       ${playable?'<video id="inline" playsinline preload="none" src="'+esc(asset(data.reel))+'"></video>':''}
       <div class="wrap stage"><div class="intro">

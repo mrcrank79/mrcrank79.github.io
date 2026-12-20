@@ -234,7 +234,7 @@ html[lang=fa] .hero h1{margin-bottom:.11em}
 .noTransitions .project:hover img,.noTransitions .shopImage:hover img,.noTransitions .pill:hover{transform:none}
 .hero{overflow:hidden}
 /* Flatten the artwork and its shading over a solid base before fading into the page. */
-.heroArt{position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--bg)}
+.heroArt{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;isolation:isolate;background:var(--bg)}
 .hero .backdrop{object-position:23% 38%;mask-image:linear-gradient(to bottom,transparent,#000 17%,#000 76%,transparent 95%)}
 .hero .shading{background:linear-gradient(to left,#090909 4%,#0909098a 39%,transparent 60%)}
 .heroBase .network:only-child span:after{content:'  ↗';color:#ababab}
@@ -307,12 +307,13 @@ html[lang=fa] .hero h1{margin-bottom:.11em}
  .profileBody{gap:12px}
 }
 
-/* The texture belongs to the page background, below all content and media. */
+/* One base layer and one clipped to the cover, both below the typography. */
 #app:has(> #staticNoise){isolation:isolate;background:var(--bg)}
-#staticNoise{position:fixed;z-index:-1;pointer-events:none;inset:-64px;mix-blend-mode:screen;opacity:0;background-repeat:repeat}
-#app:has(.hero.playing) #staticNoise,body:has(dialog[open]) #staticNoise{display:none}
+.grainLayer{position:absolute;pointer-events:none;inset:-64px;mix-blend-mode:screen;opacity:0;background-repeat:repeat}
+#staticNoise{position:fixed;z-index:-1}
+#app:has(.hero.playing) .grainLayer,body:has(dialog[open]) .grainLayer{display:none}
 @media(prefers-reduced-motion:no-preference){
- #staticNoise{animation:noiseShift var(--noise-period,.714s) steps(1,end) infinite!important}
+ .grainLayer{animation:noiseShift var(--noise-period,.714s) steps(1,end) infinite!important}
 }
 @keyframes noiseShift{
  0%{transform:translate3d(0,0,0)}

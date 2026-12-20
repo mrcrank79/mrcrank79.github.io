@@ -465,7 +465,10 @@ window.PORTFOLIO = {
   "on_grade": false,
   "on_nav_shop": false,
   "on_noise": true,
+  "on_coverNoise": true,
+  "on_linkNoise": true,
   "noiseLevel": 12,
+  "noiseCoverLevel": 12,
   "noiseFps": 14,
-  "layoutVersion": 5
+  "layoutVersion": 6
 };

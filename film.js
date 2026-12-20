@@ -103,9 +103,20 @@ async function submitEndpoint(form,subject,body){
 
 // Random grain is sampled just once, then shifted in discrete steps by the compositor.
 let televisionTexture;
-function applyTexture(){
- const layer=document.getElementById('staticNoise');
- if(!layer)return;
+function grainSettings(state){
+ const read=(key,fallback,min,max)=>{
+   const value=Number(state[key]??fallback);
+   return Number.isFinite(value)?Math.min(max,Math.max(min,Math.round(value))):fallback
+ };
+ const page=read('noiseLevel',12,0,40);
+ return {
+   page,cover:enabled('linkNoise',state)?page:read('noiseCoverLevel',page,0,40),
+   fps:read('noiseFps',14,4,24)
+ }
+}
+function applyTexture(state=data,root=app){
+ const layers=root.querySelectorAll('.grainLayer');
+ if(!layers.length)return;
  if(!televisionTexture){
    const tile=document.createElement('canvas');
    tile.width=tile.height=251;
@@ -120,7 +131,13 @@ function applyTexture(){
    ctx.putImageData(samples,0,0);
    televisionTexture='url('+tile.toDataURL()+')'
  }
- layer.style.backgroundImage=televisionTexture;
- layer.style.opacity=String(Math.min(24,Math.max(1,Number(data.noiseLevel)||12))/100);
- layer.style.setProperty('--noise-period',10/Math.min(24,Math.max(4,Number(data.noiseFps)||14))+'s')
+ const settings=grainSettings(state);
+ for(const layer of layers){
+   const cover=layer.dataset.grain==='cover';
+   const level=cover?settings.cover:settings.page;
+   layer.hidden=!enabled('noise',state)||(cover&&!enabled('coverNoise',state))||level===0;
+   if(!layer.style.backgroundImage)layer.style.backgroundImage=televisionTexture;
+   layer.style.opacity=String(level/100);
+   layer.style.setProperty('--noise-period',10/settings.fps+'s')
+ }
 }
