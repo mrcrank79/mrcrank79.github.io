@@ -43,7 +43,7 @@ body:not(.admin) .primary{box-shadow:none}
 .heroBtns .pill{min-height:52px;min-width:155px;font-size:1rem}
 .heroBtns .primary{background:#fff;color:#0d0d0e}
 .heroBtns .primary:hover{background:#efefef}
-.heroBtns .glass{background:#17171952;box-shadow:none;border-color:#ffffff55}
+.heroBtns .glass{background:linear-gradient(125deg,#1d1d1e,#101011);box-shadow:none;border-color:#ffffff55;backdrop-filter:none;-webkit-backdrop-filter:none}
 .heading{gap:16px;white-space:normal}
 .heading:before{display:none}
 .heading:after{content:"";width:56px;height:1px;background:var(--rule)}
@@ -232,13 +232,17 @@ html[lang=fa] .hero h1{margin-bottom:.11em}
 :root:has(.noTransitions){scroll-behavior:auto}
 .noTransitions *,.noTransitions *:before,.noTransitions *:after{transition:none!important;animation:none!important}
 .noTransitions .project:hover img,.noTransitions .shopImage:hover img,.noTransitions .pill:hover{transform:none}
-.hero{overflow:hidden;background:var(--bg)}
-.hero .backdrop{object-position:23% 38%;mask-image:linear-gradient(to bottom,transparent,#000 17%,#000 76%,transparent)}
+.hero{overflow:hidden}
+/* Flatten the artwork and its shading over a solid base before fading into the page. */
+.heroArt{position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--bg)}
+.hero .backdrop{object-position:23% 38%;mask-image:linear-gradient(to bottom,transparent,#000 17%,#000 76%,transparent 95%)}
 .hero .shading{background:linear-gradient(to left,#090909 4%,#0909098a 39%,transparent 60%)}
 .heroBase .network:only-child span:after{content:'  ↗';color:#ababab}
 .hero .sub{color:#c6c6c6}
 .hero .role{font-weight:620}
 @media(min-width:691px){
+ .heroArt{--fade-direction:to right;mask-image:linear-gradient(var(--fade-direction),#000 60%,transparent 70%),linear-gradient(#000 95%,transparent);mask-composite:intersect}
+ html[lang=en] .heroArt{--fade-direction:to left}
  .hero .stage{padding-block:122px 95px}
  .hero .backdrop{height:97%;top:3%;width:min(100%,2020px);left:auto;right:auto;inset-inline-end:0}
  .hero .shading{background:linear-gradient(to bottom,#09090985,transparent 28%),linear-gradient(to left,#090909 5%,#09090966 44%,transparent 66%)}
@@ -252,6 +256,7 @@ html[lang=fa] .hero h1{margin-bottom:.11em}
 }
 @media(max-width:690px){
  .hero{--scene:clamp(288px,86vw,452px);padding-top:calc(var(--scene) + 26px)}
+ .heroArt{mask-image:linear-gradient(to bottom,transparent 0,#000 48px,#000 calc(var(--scene) + 48px),transparent calc(var(--scene) + 76px))}
  .hero .backdrop,html[lang=en] .hero .backdrop{height:var(--scene);width:calc(var(--scene)*2);max-width:none;object-fit:cover;inset:48px auto auto 50%;transform:translateX(-25%);mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 76%,transparent),linear-gradient(to right,transparent,#000 5%);mask-composite:intersect}
  .hero .shading{background:none}
  .hero .stage{padding-bottom:4px}
@@ -302,8 +307,9 @@ html[lang=fa] .hero h1{margin-bottom:.11em}
  .profileBody{gap:12px}
 }
 
-/* Keep the texture off the video player, dialog and private editor. */
-#staticNoise{position:fixed;z-index:6;pointer-events:none;inset:-64px;mix-blend-mode:screen;opacity:0;background-repeat:repeat}
+/* The texture belongs to the page background, below all content and media. */
+#app:has(> #staticNoise){isolation:isolate;background:var(--bg)}
+#staticNoise{position:fixed;z-index:-1;pointer-events:none;inset:-64px;mix-blend-mode:screen;opacity:0;background-repeat:repeat}
 #app:has(.hero.playing) #staticNoise,body:has(dialog[open]) #staticNoise{display:none}
 @media(prefers-reduced-motion:no-preference){
  #staticNoise{animation:noiseShift var(--noise-period,.714s) steps(1,end) infinite!important}

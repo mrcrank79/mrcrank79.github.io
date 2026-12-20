@@ -77,8 +77,10 @@ function render(){
       <div class="actions">${cta}${cartIcon()}${enabled("lang")?act('lang',ico('globe',19)+tr('EN','فا'),'lang','aria-label="'+tr('English','فارسی')+'"'):''}${tool('menu','menu',tr('منو','Menu'),'burger','aria-controls="menu" aria-expanded="false"')}</div>
     </header>
     <section id="home" class="hero">
-      <img class="backdrop" src="${esc(data.cover==="assets/montajara-cover.webp"?data.cover+"?v=ma5":asset(data.cover))}" alt="" fetchpriority="high">
-      <div class="shading"></div>
+      <div class="heroArt" aria-hidden="true">
+        <img class="backdrop" src="${esc(data.cover==="assets/montajara-cover.webp"?data.cover+"?v=ma5":asset(data.cover))}" alt="" fetchpriority="high">
+        <div class="shading"></div>
+      </div>
       ${playable?'<video id="inline" playsinline preload="none" src="'+esc(asset(data.reel))+'"></video>':''}
       <div class="wrap stage"><div class="intro">
         <div ${enabled('available')?'':'hidden'} class="status ${data.available?'':'busy'}">${availability}</div>
