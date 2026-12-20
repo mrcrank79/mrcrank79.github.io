@@ -100,3 +100,27 @@ async function submitEndpoint(form,subject,body){
    btn.disabled=false;return false
  }
 }
+
+// Random grain is sampled just once, then shifted in discrete steps by the compositor.
+let televisionTexture;
+function applyTexture(){
+ const layer=document.getElementById('staticNoise');
+ if(!layer)return;
+ if(!televisionTexture){
+   const tile=document.createElement('canvas');
+   tile.width=tile.height=251;
+   const ctx=tile.getContext('2d');
+   if(!ctx)return;
+   const samples=ctx.createImageData(tile.width,tile.height);
+   for(let i=0;i<samples.data.length;i+=4){
+     const light=255*Math.random()**3;
+     samples.data[i]=samples.data[i+1]=samples.data[i+2]=light;
+     samples.data[i+3]=255;
+   }
+   ctx.putImageData(samples,0,0);
+   televisionTexture='url('+tile.toDataURL()+')'
+ }
+ layer.style.backgroundImage=televisionTexture;
+ layer.style.opacity=String(Math.min(24,Math.max(1,Number(data.noiseLevel)||12))/100);
+ layer.style.setProperty('--noise-period',10/Math.min(24,Math.max(4,Number(data.noiseFps)||14))+'s')
+}

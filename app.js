@@ -70,13 +70,14 @@ function render(){
   const availability=data.available?tr('آماده همکاری','Available for work'):tr('ظرفیت تکمیل است','Currently booked');
   const demo=data.demo?txt(data.name)+tr(' · نسخهٔ نمایشی با پروژه‌های نمونه',' · Demo portfolio with sample projects'):'';
   app.innerHTML=`
+    ${enabled('noise')?'<div id="staticNoise" aria-hidden="true"></div>':''}
     <header class="wrap mast glass">
       ${brand()}
       <nav id="menu">${links}</nav>
       <div class="actions">${cta}${cartIcon()}${enabled("lang")?act('lang',ico('globe',19)+tr('EN','فا'),'lang','aria-label="'+tr('English','فارسی')+'"'):''}${tool('menu','menu',tr('منو','Menu'),'burger','aria-controls="menu" aria-expanded="false"')}</div>
     </header>
     <section id="home" class="hero">
-      <img class="backdrop" src="${esc(asset(data.cover))}" alt="${txt(data.name)}" fetchpriority="high">
+      <img class="backdrop" src="${esc(data.cover==="assets/montajara-cover.webp"?data.cover+"?v=ma5":asset(data.cover))}" alt="" fetchpriority="high">
       <div class="shading"></div>
       ${playable?'<video id="inline" playsinline preload="none" src="'+esc(asset(data.reel))+'"></video>':''}
       <div class="wrap stage"><div class="intro">
@@ -128,6 +129,7 @@ function render(){
     <footer class="wrap">${brand()}<span>${demo||'© '+new Date().getFullYear()+' '+txt(data.name)}</span>${data.showAdmin!==false?`<a href="#admin">${ico('settings',17)}${tr('مدیریت','Admin')}</a>`:''}</footer>
     ${preview?act('backAdmin',ico('pencil',18)+tr('پیش‌نمایش · بازگشت به پنل','Preview · Back to admin'),'pill primary backAdmin','data-section="'+esc(app.dataset.pane||'overview')+'"'):''}
   `;
+  applyTexture();
   if(playable)initHero();
   cartBadges();
   const compare=$('.compare input');if(compare)compare.oninput=()=>compare.parentElement.style.setProperty('--split',compare.value+'%');

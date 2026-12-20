@@ -10,8 +10,11 @@
     s.src=path;s.onload=()=>resolve();s.onerror=()=>{s.remove();reject(new Error('Resource unavailable'))};
     document.head.append(s);
   });
-  const releaseDigest='80b2633675580e16f83a5c793281483035c4585d0eca2daaad69115acbd0eaac';
+  const releaseDigest='228675fce890c5be54cbfd3eb01d9679ec65156f54601be97c85e21a6e020bd3';
+  // Keep the previous signed-in editor release usable with its original encrypted file.
+  const previousDigest='80b2633675580e16f83a5c793281483035c4585d0eca2daaad69115acbd0eaac';
   const activationName='montajara-studio:'+releaseDigest;
+  const previousName='montajara-studio:'+previousDigest;
   function packageData(raw){
     if(raw.length>1024*1024)return null;
     try{
@@ -22,7 +25,8 @@
   }
   async function verified(payload){
     const digest=await crypto.subtle.digest('SHA-256',encode(payload.code+'\n'+payload.style));
-    return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')===releaseDigest
+    const value=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+    return value===releaseDigest||value===previousDigest
   }
   async function unlock(box,username,password){
     const base=await crypto.subtle.importKey('raw',encode(password),'PBKDF2',false,['deriveKey']);
@@ -63,7 +67,7 @@
           <div class="activate">
             <label for="studioFile" id="filePrompt">${ico('archive',16)}<span>انتخاب فایل فعال‌سازی</span></label>
             <input id="studioFile" type="file" accept=".json,application/json" aria-describedby="fileNote">
-            <small id="fileNote">بار اول در این مرورگر، فایل خصوصی پنل نسخهٔ ۴ را انتخاب کن.</small>
+            <small id="fileNote">بار اول در این مرورگر، فایل خصوصی پنل را انتخاب کن. نسخه‌های ۴ و ۵ پشتیبانی می‌شوند.</small>
           </div>
           <label for="studioUser">نام کاربری</label>
           <input id="studioUser" type="text" name="username" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="100" required>
@@ -82,7 +86,7 @@
           message=$('#authAlert'),submit=$('.loginSubmit');
     const picker=$('#studioFile'),note=$('#fileNote'),prompt=$('#filePrompt span');
     let cached=null;
-    try{cached=packageData(localStorage.getItem(activationName)||'')}catch{}
+    try{cached=packageData(localStorage.getItem(activationName)||'')||packageData(localStorage.getItem(previousName)||'')}catch{}
     if(cached){
       $('.activate').classList.add('known');prompt.textContent='تغییر فایل فعال‌سازی';note.textContent='فایل پنل روی این دستگاه آماده است.';
     }
@@ -113,7 +117,7 @@
         invalid=true;
         const payload=await unlock(box,user.value,pass.value);
         invalid=false;
-        if(!await verified(payload)){message.textContent='برای این نسخه، فایل Montaj-Ara-Studio-v4.json را انتخاب کن.';return}
+        if(!await verified(payload)){message.textContent='برای این نسخه، فایل Montaj-Ara-Studio-v5.json را انتخاب کن.';return}
         if(!form.isConnected||!wantsStudio())return;
         if(file){
           try{localStorage.setItem(activationName,JSON.stringify(box))}

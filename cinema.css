@@ -228,20 +228,20 @@ footer .brand{width:57px}
 #about .experience[hidden]+.pill{margin-top:24px}
 html[lang=fa] .hero h1{margin-bottom:.11em}
 
-/* The portrait has its focal point one quarter of the way across the frame. */
+/* The studio monitor sits on the left quarter of the wide cover. */
 :root:has(.noTransitions){scroll-behavior:auto}
 .noTransitions *,.noTransitions *:before,.noTransitions *:after{transition:none!important;animation:none!important}
 .noTransitions .project:hover img,.noTransitions .shopImage:hover img,.noTransitions .pill:hover{transform:none}
 .hero{overflow:hidden;background:var(--bg)}
-.hero .backdrop{object-position:24% 11%;mask-image:linear-gradient(to bottom,transparent,#000 11%,#000 73%,transparent)}
+.hero .backdrop{object-position:23% 38%;mask-image:linear-gradient(to bottom,transparent,#000 17%,#000 76%,transparent)}
 .hero .shading{background:linear-gradient(to left,#090909 4%,#0909098a 39%,transparent 60%)}
 .heroBase .network:only-child span:after{content:'  ↗';color:#ababab}
 .hero .sub{color:#c6c6c6}
 .hero .role{font-weight:620}
 @media(min-width:691px){
  .hero .stage{padding-block:122px 95px}
- .hero .backdrop{height:91%;top:9%;width:min(108%,1930px);left:auto;right:auto;inset-inline-end:0}
- html[lang=en] .hero .backdrop{inset-inline-end:0}
+ .hero .backdrop{height:97%;top:3%;width:min(100%,2020px);left:auto;right:auto;inset-inline-end:0}
+ .hero .shading{background:linear-gradient(to bottom,#09090985,transparent 28%),linear-gradient(to left,#090909 5%,#09090966 44%,transparent 66%)}
  .heroBase{bottom:32px}
  .heroBase .network:only-child:before{content:"";height:1px;background:var(--rule);width:58px;margin-inline-end:10px}
 }
@@ -251,8 +251,8 @@ html[lang=fa] .hero h1{margin-bottom:.11em}
  .hero .sub{font-size:.98rem}
 }
 @media(max-width:690px){
- .hero{--face:clamp(300px,84vw,408px);padding-top:calc(var(--face) + 26px)}
- .hero .backdrop,html[lang=en] .hero .backdrop{height:var(--face);width:calc(var(--face)*2);max-width:none;object-fit:cover;inset:51px auto auto 50%;transform:translateX(-24.5%);mask-image:linear-gradient(to bottom,transparent,#000 13%,#000 69%,transparent),linear-gradient(to right,transparent,#000 12%);mask-composite:intersect}
+ .hero{--scene:clamp(288px,86vw,452px);padding-top:calc(var(--scene) + 26px)}
+ .hero .backdrop,html[lang=en] .hero .backdrop{height:var(--scene);width:calc(var(--scene)*2);max-width:none;object-fit:cover;inset:48px auto auto 50%;transform:translateX(-25%);mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 76%,transparent),linear-gradient(to right,transparent,#000 5%);mask-composite:intersect}
  .hero .shading{background:none}
  .hero .stage{padding-bottom:4px}
  .hero .status{margin:0}
@@ -300,4 +300,23 @@ html[lang=fa] .hero h1{margin-bottom:.11em}
  .profileBar{font-size:.82rem;gap:9px}
  .profileAvatar{width:47px;height:47px}
  .profileBody{gap:12px}
+}
+
+/* Keep the texture off the video player, dialog and private editor. */
+#staticNoise{position:fixed;z-index:6;pointer-events:none;inset:-64px;mix-blend-mode:screen;opacity:0;background-repeat:repeat}
+#app:has(.hero.playing) #staticNoise,body:has(dialog[open]) #staticNoise{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #staticNoise{animation:noiseShift var(--noise-period,.714s) steps(1,end) infinite!important}
+}
+@keyframes noiseShift{
+ 0%{transform:translate3d(0,0,0)}
+ 10%{transform:translate3d(-34px,48px,0)}
+ 20%{transform:translate3d(16px,-42px,0)}
+ 30%{transform:translate3d(49px,22px,0)}
+ 40%{transform:translate3d(-51px,-16px,0)}
+ 50%{transform:translate3d(28px,57px,0)}
+ 60%{transform:translate3d(-20px,-54px,0)}
+ 70%{transform:translate3d(57px,-11px,0)}
+ 80%{transform:translate3d(-39px,26px,0)}
+ 90%{transform:translate3d(-8px,-27px,0)}
 }

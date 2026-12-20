@@ -27,7 +27,7 @@ window.PORTFOLIO = {
     "",
     ""
   ],
-  "tools": "Premiere Pro, After Effects, DaVinci Resolve, Photoshop",
+  "tools": "Premiere Pro, After Effects, Photoshop",
   "email": "",
   "instagram": "https://www.instagram.com/montajara/",
   "telegram": "",
@@ -50,7 +50,7 @@ window.PORTFOLIO = {
         "Cuts follow the passing streetlights on the bodywork. Blue shadows and warm reflections carry the sense of speed."
       ],
       "year": "2026",
-      "tools": "Premiere Pro, DaVinci Resolve",
+      "tools": "Premiere Pro",
       "cover": "assets/drive.webp",
       "video": "assets/drive.mp4",
       "duration": "00:08"
@@ -84,7 +84,7 @@ window.PORTFOLIO = {
         "Wide frames and measured cuts keep the climber small against the scale of the mountains in this documentary teaser."
       ],
       "year": "2026",
-      "tools": "DaVinci Resolve",
+      "tools": "",
       "cover": "assets/summit.webp",
       "video": "assets/summit.mp4",
       "duration": "00:08"
@@ -101,7 +101,7 @@ window.PORTFOLIO = {
         "A short film teaser built around a glance and a reflection. Cool city tones meet a warm streak of light across the face."
       ],
       "year": "2025",
-      "tools": "DaVinci Resolve, Premiere Pro",
+      "tools": "Premiere Pro",
       "cover": "assets/rain.webp",
       "video": "assets/rain.mp4",
       "duration": "00:08"
@@ -152,7 +152,7 @@ window.PORTFOLIO = {
         "Orange light and negative space anchor this science-fiction title study. A low pulse builds into the title reveal."
       ],
       "year": "2025",
-      "tools": "After Effects, DaVinci Resolve",
+      "tools": "After Effects",
       "cover": "assets/orbit.webp",
       "video": "assets/orbit.mp4",
       "duration": "00:08"
@@ -169,7 +169,7 @@ window.PORTFOLIO = {
         "A fragrance concept that cuts from close details to the full bottle. Reflections link the changes in scale."
       ],
       "year": "2024",
-      "tools": "DaVinci Resolve, After Effects",
+      "tools": "After Effects",
       "cover": "assets/amber.webp",
       "video": "assets/amber.mp4",
       "duration": "00:08"
@@ -458,6 +458,14 @@ window.PORTFOLIO = {
       ]
     }
   ],
-  "on_notes": true,
-  "on_nav_notes": false
+  "on_notes": false,
+  "on_nav_notes": false,
+  "on_faq": false,
+  "on_shop": false,
+  "on_grade": false,
+  "on_nav_shop": false,
+  "on_noise": true,
+  "noiseLevel": 12,
+  "noiseFps": 14,
+  "layoutVersion": 5
 };
