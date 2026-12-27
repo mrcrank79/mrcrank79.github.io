@@ -205,7 +205,8 @@ function watch(p,playlist=false){
   </div>`:'';
   pop(`<div class="media">${media}</div><div class="details">
     <div class="line"><h2>${esc(name)}</h2>${p?tool('share','link-2',tr('کپی لینک','Copy link'),'circle','data-id="'+esc(p.id)+'"'):''}</div>
-    ${p?`<small>${txt(cats[p.cat])} · ${esc(p.year)} &nbsp; <bdi>${esc(p.tools)}</bdi></small><p>${txt(p.desc)}</p>`:''}
+    ${p?`<small>${txt(cats[p.cat])} · ${esc(p.year)}${p.tools?' &nbsp; <bdi>'+esc(p.tools)+'</bdi>':''}</small>`:''}
+    ${p&&tx(p.desc)?'<p>'+txt(p.desc)+'</p>':''}
     ${post}
     <div class="line">${data.demo?'<small>'+tr('نمونه‌ی نمایشی با تصاویر و موسیقی ساخته‌شده','Demo using generated stills and original audio')+'</small>':''}
     ${steps||(p&&items.length>1?act('project',tr('پروژه بعدی','Next project'),'pill glass','data-id="'+esc(next.id)+'"'):'')}</div></div>`,vertical?'viewer reelViewer':'viewer',name);

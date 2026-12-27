@@ -20,8 +20,8 @@ window.PORTFOLIO = {
     "I edit reels, commercials and educational videos."
   ],
   "bio": [
-    "من تدوینگر مونتاج آرا هستم. معمولاً با صدا شروع می‌کنم. گاهی صدای قدم‌ها قبل از عوض شدن نما یا مکث کوتاه قبل از ضرب موسیقی، ریتم کل ویدیو رو مشخص می‌کنه. از انتخاب نماها تا اصلاح رنگ و میکس صدا، روی همین جزئیات کار می‌کنم.",
-    "I’m the video editor behind Montaj Ara. I usually start with sound. A footstep before a scene change or a breath just ahead of a beat can set the pace of an entire edit. I carry that rhythm through shot selection, color grading and the final mix."
+    "من محمد هستم، ۲۶ سالمه و ۵ ساله توی کار تدوین هستم.",
+    "I’m Mohammad. I’m 26 and I’ve been editing videos for five years."
   ],
   "city": [
     "",
@@ -30,7 +30,7 @@ window.PORTFOLIO = {
   "tools": "Premiere Pro, After Effects, Photoshop",
   "email": "",
   "instagram": "https://www.instagram.com/montajara/",
-  "telegram": "",
+  "telegram": "https://t.me/editoramx",
   "vimeo": "",
   "linkedin": "",
   "cover": "assets/montajara-cover.webp",
@@ -46,8 +46,8 @@ window.PORTFOLIO = {
         "SPC flooring"
       ],
       "desc": [
-        "از نمای نزدیک بافت کفپوش تا لحظه‌ای که آب روی اون می‌ریزه، هر برش هم‌زمان با توضیح فروشنده یکی از ویژگی‌های محصول رو نشون می‌ده.",
-        "Close-ups of the grain and a splash of water show each feature as the presenter describes it."
+        "",
+        ""
       ],
       "year": "2026",
       "tools": "",
@@ -65,8 +65,8 @@ window.PORTFOLIO = {
         "Three Claude shortcuts"
       ],
       "desc": [
-        "این ویدیو با یک فایل صوتی شروع شد. برای هر کد، یک شماره و یک حرکت جدا طراحی کردم تا مخاطب فرصت خوندن متن رو داشته باشه.",
-        "The audio came first. Each shortcut gets its own number and motion sequence, with a pause to read the prompt."
+        "",
+        ""
       ],
       "year": "2026",
       "tools": "",
@@ -84,8 +84,8 @@ window.PORTFOLIO = {
         "Laser technology"
       ],
       "desc": [
-        "توضیحات کارشناس رو با نماهای نزدیک دستگاه و حرکت دست‌ها ترکیب کردم. دو قاب کنار هم، تفاوت برداشت اولیه و تدوین نهایی رو نشون می‌دن.",
-        "Close-ups of the equipment and the operator’s hands break up the presentation. The original take plays beside the edit."
+        "",
+        ""
       ],
       "year": "2026",
       "tools": "",
@@ -103,8 +103,8 @@ window.PORTFOLIO = {
         "A 360° car tour"
       ],
       "desc": [
-        "معرفی خودرو از نمای بیرونی شروع می‌شه و با دوربین ۳۶۰ درجه به داخل کابین می‌رسه. روی هر کات، جزئیاتی رو می‌بینی که گوینده بهش اشاره می‌کنه.",
-        "The edit moves from the exterior to the surround-view camera and cabin. Each cut reveals the detail the presenter is discussing."
+        "",
+        ""
       ],
       "year": "2026",
       "tools": "",
@@ -122,8 +122,8 @@ window.PORTFOLIO = {
         "German-language edit"
       ],
       "desc": [
-        "رنگ سبز، کلمات کلیدی گفتار آلمانی رو به تصویرهای متحرک وصل می‌کنه. بین جمله‌ها، گرافیک جای نمای گوینده رو می‌گیره.",
-        "Green highlights connect the German captions to the motion graphics. Illustrations take over from the speaker between phrases."
+        "",
+        ""
       ],
       "year": "2026",
       "tools": "",
@@ -141,8 +141,8 @@ window.PORTFOLIO = {
         "Dental interview"
       ],
       "desc": [
-        "توی این گفت‌وگو، عددها پشت سر گوینده ظاهر می‌شن و تصویرهای کوچک کنار دستش توضیح‌ها رو همراهی می‌کنن.",
-        "Numbers appear behind the speaker while small illustrations follow her gestures through this dental interview."
+        "",
+        ""
       ],
       "year": "2026",
       "tools": "",
@@ -160,8 +160,8 @@ window.PORTFOLIO = {
         "An immigration case"
       ],
       "desc": [
-        "از برگه‌های روی میز تا تغییر پس‌زمینه، هر نشونه با بخشی از روایت وارد قاب می‌شه. رنگ قرمز توی تمام کات‌ها حفظ شده.",
-        "Paperwork on the desk and changes of background mark the beats of the story. Red ties the shots together."
+        "",
+        ""
       ],
       "year": "2026",
       "tools": "",
@@ -179,8 +179,8 @@ window.PORTFOLIO = {
         "Dental care reel"
       ],
       "desc": [
-        "ویدیو با یک قاب سیاه‌وسفید شروع می‌شه. با تغییر لحن گوینده، رنگ برمی‌گرده و تصویر محصول کنار توضیحش ظاهر می‌شه.",
-        "The reel opens in monochrome. Color returns with a shift in the presenter’s tone, and the product appears alongside her explanation."
+        "",
+        ""
       ],
       "year": "2026",
       "tools": "",
@@ -383,21 +383,6 @@ window.PORTFOLIO = {
   "collaborations": [
     {
       "name": [
-        "AxiproME",
-        "AxiproME"
-      ],
-      "desc": [
-        "",
-        ""
-      ],
-      "mark": "AX",
-      "link": "https://www.instagram.com/axiprome/",
-      "avatar": "",
-      "header": "",
-      "hidden": false
-    },
-    {
-      "name": [
         "AuzSeek",
         "AuzSeek"
       ],
@@ -486,5 +471,6 @@ window.PORTFOLIO = {
   "noiseLevel": 12,
   "noiseCoverLevel": 12,
   "noiseFps": 14,
-  "layoutVersion": 6
+  "layoutVersion": 6,
+  "on_telegram": true
 };
