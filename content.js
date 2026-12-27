@@ -1,9 +1,9 @@
 window.PORTFOLIO = {
-  "grade": "rain",
+  "grade": "spc",
   "raw": "",
   "showAdmin": false,
   "logo": "",
-  "demo": true,
+  "demo": false,
   "language": "fa",
   "accent": "#ff562a",
   "available": true,
@@ -35,144 +35,160 @@ window.PORTFOLIO = {
   "linkedin": "",
   "cover": "assets/montajara-cover.webp",
   "portrait": "assets/montajara.webp",
-  "reel": "assets/showreel.mp4",
+  "reel": "",
   "cv": "",
   "projects": [
     {
-      "id": "drive",
+      "id": "spc",
       "cat": "ad",
       "name": [
-        "سرعت شب",
-        "Night Drive"
+        "کفپوش SPC",
+        "SPC flooring"
       ],
       "desc": [
-        "کات‌ها رو با عبور نور از روی بدنه هماهنگ کردم تا حس سرعت از خود تصویر بیاد. تضاد سایه‌های آبی و انعکاس‌های گرم، خط اصلی رنگ این تیزره.",
-        "Cuts follow the passing streetlights on the bodywork. Blue shadows and warm reflections carry the sense of speed."
-      ],
-      "year": "2026",
-      "tools": "Premiere Pro",
-      "cover": "assets/drive.webp",
-      "video": "assets/drive.mp4",
-      "duration": "00:08"
-    },
-    {
-      "id": "pulse",
-      "cat": "music",
-      "name": [
-        "بعد از نیمه‌شب",
-        "After Hours"
-      ],
-      "desc": [
-        "با نگه داشتن پرتره روی ضرب‌های آرام و ورود تایپوگرافی روی ضرب اصلی، ریتم تصویر رو به صدای قطعه نزدیک کردم.",
-        "The portrait holds over the quieter beats. Kinetic type lands on the downbeat to release the tension."
-      ],
-      "year": "2026",
-      "tools": "Premiere Pro, After Effects",
-      "cover": "assets/pulse.webp",
-      "video": "assets/pulse.mp4",
-      "duration": "00:08"
-    },
-    {
-      "id": "summit",
-      "cat": "doc",
-      "name": [
-        "صعود",
-        "The Ascent"
-      ],
-      "desc": [
-        "در این پیش‌نمایش مستند کوهستان، قاب‌های باز و فاصله‌ی بین کات‌ها، تنهایی کوهنورد رو مقابل عظمت مسیر نشون می‌دن.",
-        "Wide frames and measured cuts keep the climber small against the scale of the mountains in this documentary teaser."
+        "از نمای نزدیک بافت کفپوش تا لحظه‌ای که آب روی اون می‌ریزه، هر برش هم‌زمان با توضیح فروشنده یکی از ویژگی‌های محصول رو نشون می‌ده.",
+        "Close-ups of the grain and a splash of water show each feature as the presenter describes it."
       ],
       "year": "2026",
       "tools": "",
-      "cover": "assets/summit.webp",
-      "video": "assets/summit.mp4",
-      "duration": "00:08"
+      "cover": "assets/reel-spc.webp",
+      "video": "assets/reel-spc.mp4",
+      "duration": "00:17",
+      "format": "vertical",
+      "instagramPost": "Dc-gPzCF8fp"
     },
     {
-      "id": "rain",
-      "cat": "film",
+      "id": "claude",
+      "cat": "motion",
       "name": [
-        "بعد از باران",
-        "After Rain"
+        "سه کد مخفی کلود",
+        "Three Claude shortcuts"
       ],
       "desc": [
-        "در این تیزر فیلم کوتاه، روایت رو به یک نگاه و انعکاس شهر روی شیشه محدود کردم. رنگ‌های سرد با نور گرم صورت در تضادن.",
-        "A short film teaser built around a glance and a reflection. Cool city tones meet a warm streak of light across the face."
+        "این ویدیو با یک فایل صوتی شروع شد. برای هر کد، یک شماره و یک حرکت جدا طراحی کردم تا مخاطب فرصت خوندن متن رو داشته باشه.",
+        "The audio came first. Each shortcut gets its own number and motion sequence, with a pause to read the prompt."
       ],
-      "year": "2025",
-      "tools": "Premiere Pro",
-      "cover": "assets/rain.webp",
-      "video": "assets/rain.mp4",
-      "duration": "00:08"
+      "year": "2026",
+      "tools": "",
+      "cover": "assets/reel-claude.webp",
+      "video": "assets/reel-claude.mp4",
+      "duration": "00:33",
+      "format": "vertical",
+      "instagramPost": "DcoD8g-F1x4"
     },
     {
-      "id": "sprint",
+      "id": "brand",
+      "cat": "health",
+      "name": [
+        "معرفی دستگاه لیزر",
+        "Laser technology"
+      ],
+      "desc": [
+        "توضیحات کارشناس رو با نماهای نزدیک دستگاه و حرکت دست‌ها ترکیب کردم. دو قاب کنار هم، تفاوت برداشت اولیه و تدوین نهایی رو نشون می‌دن.",
+        "Close-ups of the equipment and the operator’s hands break up the presentation. The original take plays beside the edit."
+      ],
+      "year": "2026",
+      "tools": "",
+      "cover": "assets/reel-brand.webp",
+      "video": "assets/reel-brand.mp4",
+      "duration": "00:35",
+      "format": "vertical",
+      "instagramPost": "DcllRHXlwIb"
+    },
+    {
+      "id": "auto",
       "cat": "ad",
       "name": [
-        "در حرکت",
-        "In Motion"
+        "تور ۳۶۰ درجهٔ خودرو",
+        "A 360° car tour"
       ],
       "desc": [
-        "برش‌های کوتاه و حرکت حروف با بافت و رنگ کفش هماهنگ شدن. پایان تیزر کمی مکث داره تا فرم محصول دیده بشه.",
-        "Quick cuts and kinetic type borrow the texture and color of the shoe. A longer final hold lets the silhouette register."
+        "معرفی خودرو از نمای بیرونی شروع می‌شه و با دوربین ۳۶۰ درجه به داخل کابین می‌رسه. روی هر کات، جزئیاتی رو می‌بینی که گوینده بهش اشاره می‌کنه.",
+        "The edit moves from the exterior to the surround-view camera and cabin. Each cut reveals the detail the presenter is discussing."
       ],
-      "year": "2025",
-      "tools": "After Effects, Premiere Pro",
-      "cover": "assets/sprint.webp",
-      "video": "assets/sprint.mp4",
-      "duration": "00:08"
+      "year": "2026",
+      "tools": "",
+      "cover": "assets/reel-auto.webp",
+      "video": "assets/reel-auto.mp4",
+      "duration": "00:22",
+      "format": "vertical",
+      "instagramPost": "DhLZgbqhSzj"
     },
     {
-      "id": "stage",
-      "cat": "music",
+      "id": "german",
+      "cat": "motion",
       "name": [
-        "اتاق سرخ",
-        "Red Room"
+        "تدوین به زبان آلمانی",
+        "German-language edit"
       ],
       "desc": [
-        "ریتم تدوین از شدت نورهای قرمز و ضرب موسیقی میاد. با تغییر اندازه‌ی قاب، نگاه بین اجرا و تماشاگرها جابه‌جا می‌شه.",
-        "Lighting and percussion set the edit points. Changes of scale shift the focus between performer and crowd."
+        "رنگ سبز، کلمات کلیدی گفتار آلمانی رو به تصویرهای متحرک وصل می‌کنه. بین جمله‌ها، گرافیک جای نمای گوینده رو می‌گیره.",
+        "Green highlights connect the German captions to the motion graphics. Illustrations take over from the speaker between phrases."
       ],
-      "year": "2025",
-      "tools": "Premiere Pro, After Effects",
-      "cover": "assets/stage.webp",
-      "video": "assets/stage.mp4",
-      "duration": "00:08"
+      "year": "2026",
+      "tools": "",
+      "cover": "assets/reel-german.webp",
+      "video": "assets/reel-german.mp4",
+      "duration": "00:16",
+      "format": "vertical",
+      "instagramPost": "DgwmMbvBhHc"
     },
     {
-      "id": "orbit",
-      "cat": "film",
+      "id": "smile",
+      "cat": "health",
       "name": [
-        "مدار آخر",
-        "Other Worlds"
+        "گفت‌وگو در کلینیک",
+        "Dental interview"
       ],
       "desc": [
-        "نور نارنجی و فضای منفی قاب، نقطه‌ی شروع طراحی این تیزر علمی‌تخیلی بودن. موسیقی از یک پالس بم شروع می‌شه و با آشکار شدن عنوان اوج می‌گیره.",
-        "Orange light and negative space anchor this science-fiction title study. A low pulse builds into the title reveal."
+        "توی این گفت‌وگو، عددها پشت سر گوینده ظاهر می‌شن و تصویرهای کوچک کنار دستش توضیح‌ها رو همراهی می‌کنن.",
+        "Numbers appear behind the speaker while small illustrations follow her gestures through this dental interview."
       ],
-      "year": "2025",
-      "tools": "After Effects",
-      "cover": "assets/orbit.webp",
-      "video": "assets/orbit.mp4",
-      "duration": "00:08"
+      "year": "2026",
+      "tools": "",
+      "cover": "assets/reel-smile.webp",
+      "video": "assets/reel-smile.mp4",
+      "duration": "00:26",
+      "format": "vertical",
+      "instagramPost": "DgehLOsh09D"
     },
     {
-      "id": "amber",
+      "id": "visa",
       "cat": "ad",
       "name": [
-        "کهربا",
-        "Amber"
+        "روایت یک پروندهٔ مهاجرتی",
+        "An immigration case"
       ],
       "desc": [
-        "برای این معرفی عطر از تغییر قاب‌های نزدیک به نمای محصول استفاده کردم. انعکاس نور روی شیشه، اتصال بین کات‌هاست.",
-        "A fragrance concept that cuts from close details to the full bottle. Reflections link the changes in scale."
+        "از برگه‌های روی میز تا تغییر پس‌زمینه، هر نشونه با بخشی از روایت وارد قاب می‌شه. رنگ قرمز توی تمام کات‌ها حفظ شده.",
+        "Paperwork on the desk and changes of background mark the beats of the story. Red ties the shots together."
       ],
-      "year": "2024",
-      "tools": "After Effects",
-      "cover": "assets/amber.webp",
-      "video": "assets/amber.mp4",
-      "duration": "00:08"
+      "year": "2026",
+      "tools": "",
+      "cover": "assets/reel-visa.webp",
+      "video": "assets/reel-visa.mp4",
+      "duration": "00:48",
+      "format": "vertical",
+      "instagramPost": "DgUSXnnhsmv"
+    },
+    {
+      "id": "dental",
+      "cat": "health",
+      "name": [
+        "ریلز دندان‌پزشکی",
+        "Dental care reel"
+      ],
+      "desc": [
+        "ویدیو با یک قاب سیاه‌وسفید شروع می‌شه. با تغییر لحن گوینده، رنگ برمی‌گرده و تصویر محصول کنار توضیحش ظاهر می‌شه.",
+        "The reel opens in monochrome. Color returns with a shift in the presenter’s tone, and the product appears alongside her explanation."
+      ],
+      "year": "2026",
+      "tools": "",
+      "cover": "assets/reel-dental.webp",
+      "video": "assets/reel-dental.mp4",
+      "duration": "00:24",
+      "format": "vertical",
+      "instagramPost": "Dgjr2zDBw2j"
     }
   ],
   "experience": [

@@ -8,12 +8,14 @@ const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const storageKey='filmfolio:'+location.pathname+':';
 let data=original,lang=get(storageKey+'lang',data.language)==='en'?1:0,preview=false;
 const tr=(fa,en)=>lang?en:fa, tx=p=>Array.isArray(p)?p[lang]||p[0]||p[1]||'':p||'', txt=p=>esc(tx(p));
-const cats={all:['همه','All'],ad:['تبلیغاتی','Commercial'],music:['موزیک ویدیو','Music video'],film:['سینمایی','Film'],doc:['مستند','Documentary']};
+const cats={all:['همه','All'],ad:['تبلیغاتی','Commercial'],motion:['موشن گرافیک','Motion graphics'],health:['پزشکی','Healthcare'],music:['موزیک ویدیو','Music video'],film:['سینمایی','Film'],doc:['مستند','Documentary']};
 const networks={instagram:'Instagram',youtube:'YouTube',telegram:'Telegram',vimeo:'Vimeo',linkedin:'LinkedIn',custom:'Website'};
 const localFiles=new Map();
 const safePath=v=>typeof v==='string'&&/^assets\/[A-Za-z\d_-]+\.(?:webp|jpg|jpeg|avif|png|mp4|webm|pdf|zip)$/i.test(v);
 function web(v){try{const u=new URL(v);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href}catch{}return ''}
 const asset=v=>localFiles.get(v)||(safePath(v)?v:web(v));
+const isVertical=p=>p?.format==='vertical'||/^assets\/reel-[a-z]+\.mp4$/.test(p?.video||'');
+const reelList=()=>data.projects.filter(p=>isVertical(p)&&asset(p.video)&&!web(p.external));
 const email=v=>/^[^\s@?<>#&]+@[^\s@?<>#&]+\.[^\s@?<>#&]+$/.test(v)?v:'';
 const reelUrl=v=>{try{const url=new URL(web(v)),host=url.hostname.replace(/^(www\.|m\.)/,'');
 if(['youtube.com','youtu.be','youtube-nocookie.com'].includes(host)){
@@ -67,6 +69,7 @@ function render(){
   const cta=control('contact','brief',tr('تماس با من','Contact'),'pill contactBtn');
   const cv=()=>control('cv','cv',ico('download',20)+tr('دانلود رزومه','Download CV'),'pill glass');
   const playable=!!asset(data.reel)&&!reelUrl(data.reel);
+  const playlist=!asset(data.reel)&&!targetHref(data.to_reel)&&enabled('work')&&enabled('lightbox')&&reelList().length>0;
   const availability=data.available?tr('آماده همکاری','Available for work'):tr('ظرفیت تکمیل است','Currently booked');
   const demo=data.demo?txt(data.name)+tr(' · نسخهٔ نمایشی با پروژه‌های نمونه',' · Demo portfolio with sample projects'):'';
   app.innerHTML=`
@@ -88,7 +91,7 @@ function render(){
         <h1 class="${tx(data.name).length>12?'long':''}">${txt(data.name)}<i></i></h1>
         <p class="role">${txt(data.role)}</p>
         <p class="sub" ${enabled('intro')?'':'hidden'}>${txt(data.intro)}</p>
-        <div class="heroBtns">${asset(data.reel)||targetHref(data.to_reel)?control('reel','reel',ico('play',20)+tr('پخش شوریل','Play showreel'),'pill primary'):''}${cv()}</div>
+        <div class="heroBtns">${playlist?control('reel','playlist',ico('play',20)+tr('پخش کارها','Play work'),'pill primary'):asset(data.reel)||targetHref(data.to_reel)?control('reel','reel',ico('play',20)+tr('پخش شوریل','Play showreel'),'pill primary'):''}${cv()}</div>
       </div></div>
       ${introLine()}
       ${playable?`<div class="wrap transport"  dir="ltr">
@@ -107,7 +110,7 @@ function render(){
         <div class="quick">${tool('search','search',tr('جستجو','Search'),'circle',enabled('search')?'':'hidden')}${tool('saved','bookmark',tr('ذخیره‌شده‌ها','Saved'),'circle',enabled('saved')?'':'hidden')}</div></div>
       </div>
       <div class="searchbox" ${query?'':'hidden'}>${ico('search')}<input type="search" value="${esc(query)}" aria-label="${tr('جستجو در پروژه‌ها','Search projects')}" placeholder="${tr('جستجو بر اساس اسم، سال یا نرم‌افزار…','Search by project, year or software…')}">${tool('search','x',tr('بستن','Close'))}</div>
-      <div class="grid" id="cards"></div>
+      <div class="grid${data.projects.every(isVertical)?' reelGrid':''}" id="cards"></div>
       <div class="more"></div>
     </section>`:''}
     ${enabled('about')?`<section id="about"  class="wrap section split">
@@ -140,18 +143,19 @@ function render(){
   scrollState();
 }
 function renderCards(){
-  const matches=data.projects.filter(p=>(!savedOnly||bookmarks.has(p.id))&&(filter==='all'||p.cat===filter)&&[...p.name,p.year,p.tools].join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+  const matches=data.projects.filter(p=>(!savedOnly||bookmarks.has(p.id))&&(filter==='all'||p.cat===filter)&&[...p.name,...(cats[p.cat]||[]),p.year,p.tools].join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+  const limit=$('#cards').classList.contains('reelGrid')?8:6;
   $$('.chip').forEach(el=>el.setAttribute('aria-pressed',el.dataset.key===filter));
   $('[data-act="saved"]').setAttribute('aria-pressed',savedOnly);
-  $('#cards').innerHTML=matches.length?matches.slice(0,expanded?undefined:6).map(p=>`
-    <article class="card">
+  $('#cards').innerHTML=matches.length?matches.slice(0,expanded?undefined:limit).map(p=>`
+    <article class="card${isVertical(p)?' verticalCard':''}">
       <button class="project" data-act="project" data-id="${p.id}" aria-label="${txt(p.name)}">
         <span class="poster"><img src="${esc(asset(p.cover))}" loading="lazy" alt=""><span class="play glass">${ico(p.video?'play':'image',19)}</span>${p.duration?'<span class="runtime" dir="ltr">'+esc(p.duration)+'</span>':''}</span>
         <span class="cap"><strong>${txt(p.name)}</strong><span>${txt(cats[p.cat])} <em>·</em> ${esc(p.year)}</span></span>
       </button>
       ${enabled('saved')?tool('mark','bookmark',tr('ذخیره پروژه','Save project'),'save glass','data-id="'+p.id+'" aria-pressed="'+bookmarks.has(p.id)+'"'):''}
     </article>`).join(''):`<div class="empty"><p>${savedOnly?tr('در این دسته هنوز کاری ذخیره نکردی.','No saved projects in this category.'):tr('پروژه‌ای پیدا نشد.','No results.')}</p>${act('reset',tr('همه پروژه‌ها','All projects'),'pill glass')}</div>`;
-  $('.more').innerHTML=matches.length>6?act('more',(expanded?tr('نمایش کمتر','Show less'):tr('نمایش همه کارها','View all work'))+ico(expanded?'chevron-up':'chevron-down',18),'pill glass'):'';
+  $('.more').innerHTML=matches.length>limit?act('more',(expanded?tr('نمایش کمتر','Show less'):tr('نمایش همه کارها','View all work'))+ico(expanded?'chevron-up':'chevron-down',18),'pill glass'):'';
 }
 function initHero(){
   const v=$('#inline'),h=$('.hero'),r=$('.timeline input'),b=$('[data-act=play]');
@@ -179,26 +183,61 @@ function scrollState(){
 addEventListener('scroll',scrollState,{passive:true});
 function pop(content,cls,title){
   $('#inline')?.pause();modal.className=cls;modal.setAttribute('aria-label',title);
+  $('video',modal)?.pause();
   modal.innerHTML=tool('close','x',tr('بستن','Close'),'close glass')+content;
   if(!modal.open)modal.showModal();modal.scrollTop=0;
 }
 modal.onclose=()=>{if(modal.open)return;modal.innerHTML='';if(location.hash.startsWith('#p/')&&!modal.open)history.replaceState(null,'',location.pathname+location.search+'#work')};
 modal.onclick=e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}};
-function watch(p){
+function watch(p,playlist=false){
   const url=asset(p?p.video:data.reel),embed=reelUrl(url),name=p?tx(p.name):tr('شوریل','Showreel');
   let media=embed?`<iframe src="${esc(embed)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(name)}"></iframe>`:url?`<video controls playsinline autoplay controlslist="nodownload" poster="${esc(asset(p?p.cover:data.cover))}" src="${esc(url)}"></video>`:`<img src="${esc(asset(p.cover))}" alt="">`;
-  const idx=data.projects.indexOf(p),next=data.projects[(idx+1)%data.projects.length];
+  const items=playlist?reelList():data.projects,idx=items.indexOf(p);
+  const next=items[(idx+1)%items.length],prev=items[(idx+items.length-1)%items.length];
+  const vertical=isVertical(p);
+  const post=enabled('instagram')&&/^[\w-]{8,20}$/.test(p?.instagramPost||'')?
+    anchor('https://www.instagram.com/montajara/reel/'+p.instagramPost+'/',glyph('instagram')+tr('دیدن در اینستاگرام','View on Instagram'),'reelSource'):'';
+  const navButton=(item,label,icon)=>tool('project',icon,label,'circle','data-id="'+esc(item.id)+'"'+(playlist?' data-playlist="1"':''));
+  const steps=vertical&&items.length>1?`<div class="reelNav">
+    ${navButton(prev,tr('کار قبلی','Previous project'),lang?'chevron-left':'chevron-right')}
+    <span dir="ltr">${String(idx+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}</span>
+    ${navButton(next,tr('کار بعدی','Next project'),lang?'chevron-right':'chevron-left')}
+  </div>`:'';
   pop(`<div class="media">${media}</div><div class="details">
-    <div class="line"><h2>${esc(name)}</h2>${p?tool('share','link-2',tr('کپی لینک','Copy link'),'circle','data-id="'+p.id+'"'):''}</div>
+    <div class="line"><h2>${esc(name)}</h2>${p?tool('share','link-2',tr('کپی لینک','Copy link'),'circle','data-id="'+esc(p.id)+'"'):''}</div>
     ${p?`<small>${txt(cats[p.cat])} · ${esc(p.year)} &nbsp; <bdi>${esc(p.tools)}</bdi></small><p>${txt(p.desc)}</p>`:''}
+    ${post}
     <div class="line">${data.demo?'<small>'+tr('نمونه‌ی نمایشی با تصاویر و موسیقی ساخته‌شده','Demo using generated stills and original audio')+'</small>':''}
-    ${p&&data.projects.length>1?act('project',tr('پروژه بعدی','Next project'),'pill glass','data-id="'+next.id+'"'):''}</div></div>`,'viewer',name);
+    ${steps||(p&&items.length>1?act('project',tr('پروژه بعدی','Next project'),'pill glass','data-id="'+esc(next.id)+'"'):'')}</div></div>`,vertical?'viewer reelViewer':'viewer',name);
   const video=$('video',modal);
+  if(vertical&&video){
+    video.play().catch(err=>{
+      if(err.name!=='NotAllowedError'||!video.isConnected||!video.paused)return;
+      const coverButton=document.createElement('button');
+      coverButton.type='button';
+      coverButton.className='startReel glass';
+      coverButton.setAttribute('aria-label',tr('پخش ویدیو','Play video'));
+      coverButton.innerHTML=ico('play',27);
+      coverButton.onclick=()=>startVideo(video);
+      video.addEventListener('play',()=>coverButton.remove(),{once:true});
+      video.after(coverButton)
+    })
+  }
+  if(playlist&&video&&idx<items.length-1)video.onended=()=>{
+    if(modal.open&&video.isConnected)openProject(next,true);
+  };
   if(!url&&p){
     const still=$('.media img',modal);still.onclick=()=>$('.zoomBtn',modal)?.click();still.onpointermove=e=>{const b=still.parentElement.getBoundingClientRect();still.style.transformOrigin=((e.clientX-b.left)/b.width*100)+'% '+((e.clientY-b.top)/b.height*100)+'%'};
     $('.media',modal).insertAdjacentHTML('beforeend',tool('zoomPhoto','zoom-in',tr('بزرگ‌نمایی','Zoom'),'zoomBtn glass','aria-pressed="false"'))
   }
-  if(video)video.onerror=()=>{const a=document.createElement('a');a.href=url;a.textContent=tr('پخش در مرورگر ممکن نیست. باز کردن فایل','Playback unavailable. Open media file');a.className='pill glass';video.replaceWith(a)};
+  if(video)video.onerror=()=>{const a=document.createElement('a');a.href=url;a.textContent=tr('پخش در مرورگر ممکن نیست. باز کردن فایل','Playback unavailable. Open media file');a.className='pill glass';video.parentElement?.replaceChildren(a)};
+}
+function openProject(p,playlist=false){
+  if(!p)return;
+  if(web(p.external)){window.open(web(p.external),'_blank','noopener');return}
+  if(!enabled('lightbox')){const url=asset(p.video)||asset(p.cover);if(url)window.open(url,'_blank','noopener');return}
+  if(!preview)history.replaceState(null,'','#p/'+p.id);
+  watch(p,playlist)
 }
 function brief(){
   const title=tr('درباره پروژه بگو','Tell me about your project');
@@ -276,6 +315,7 @@ document.addEventListener('click',e=>{
     case 'expand':if(v.requestFullscreen){v.controls=true;v.requestFullscreen().catch(()=>{v.controls=false;watch()});if(v.paused)startVideo(v)}
       else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen()}else watch();break;
     case 'reel':if(v){scrollTo({top:0,behavior:'instant'});v.muted=false;startVideo(v)}else watch();break;
+    case 'playlist':openProject(reelList()[0],true);break;
     case 'filter':filter=b.dataset.key;expanded=false;renderCards();break;
     case 'mark':bookmarks.has(id)?bookmarks.delete(id):bookmarks.add(id);put(storageKey+'saves',[...bookmarks]);if(savedOnly)renderCards();else b.setAttribute('aria-pressed',bookmarks.has(id));toast(bookmarks.has(id)?tr('در این مرورگر ذخیره شد','Saved in this browser'):tr('از ذخیره‌شده‌ها حذف شد','Removed from saved'));break;
     case 'saved':savedOnly=!savedOnly;expanded=false;renderCards();break;
@@ -283,10 +323,7 @@ document.addEventListener('click',e=>{
     case 'more':expanded=!expanded;renderCards();if(!expanded)$('#work').scrollIntoView();break;
     case 'reset':savedOnly=false;filter='all';query='';$('.searchbox input').value='';expanded=false;renderCards();break;
     case 'close':modal.close();break;
-    case 'project':{const p=data.projects.find(x=>x.id===id);if(p){
-      if(web(p.external)){window.open(web(p.external),'_blank','noopener');break}
-      if(!enabled('lightbox')){const url=asset(p.video)||asset(p.cover);if(url)window.open(url,'_blank','noopener');break}
-      if(!preview)history.replaceState(null,'','#p/'+id);watch(p)}break}
+    case 'project':openProject(data.projects.find(x=>x.id===id),b.dataset.playlist==='1');break;
     case 'share':copy(location.href.split('#')[0]+'#p/'+id);break;
     case 'brief':brief();break;
     case 'copyBrief':copy(briefText()[1]);break;
