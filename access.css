@@ -35,3 +35,22 @@
 .authPanel .activate.known small{display:none}
 .authPanel .activate.known label{font-size:.77rem;color:#c5c5c7}
 @media(max-height:790px){.signin{padding-block:14px}.authPanel{padding-block:24px}.authPanel header{margin-bottom:13px;padding-bottom:15px}.authPanel label,.authPanel .activate,.authPanel .exitAuth,.loginSubmit{margin-top:14px}}
+
+/* Saved and published grain settings */
+.grainSync{margin-top:19px;padding-top:17px;border-top:1px solid var(--rule)}
+.grainSync p,.grainPublish p,.grainPublish ol{font-size:.92rem;line-height:1.9;margin:0;color:#d4d4d4}
+.grainStates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.grainStates a{padding:10px 14px;display:grid;gap:4px;border:1px solid #ffffff20;background:#ffffff04;border-radius:13px;font-size:.92rem}
+.grainStates a:hover,.grainStates a:focus-visible{background:#ffffff0b}
+.grainStates b{display:flex;align-items:center;gap:8px;font-weight:650}
+.grainStates b svg{color:#bbb}
+.grainStates span{color:#c9c9cc;font-size:.86rem}
+.grainStates a:first-child span,.grainPublish .grainSummary{color:#ffc2ac}
+.grainButtons{display:flex;gap:9px;flex-wrap:wrap}
+.grainPublish .grainSummary{margin:18px 0 10px}
+.grainPublish ol{padding-inline-start:1.2em;margin:12px 0 24px}
+.grainPublish .pill{font-size:.87rem;padding:10px 14px}
+@media(max-width:680px){
+  .grainStates{grid-template-columns:1fr}
+  .grainSync .grainButtons .pill,.grainPublish .grainButtons .pill{width:100%;justify-content:center}
+}

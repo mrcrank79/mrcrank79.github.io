@@ -114,9 +114,45 @@ function grainSettings(state){
    fps:read('noiseFps',14,4,24)
  }
 }
+// Only these six cosmetic properties may leave an encrypted local draft.
+// Keep them separate from original, which is also the source for exports.
+const grainKey='montajara:grain:1:'+location.pathname.replace(/index\.html$/,'');
+function grainSnapshot(state){
+ const {page,cover,fps}=grainSettings(state);
+ return {on_noise:enabled('noise',state),on_coverNoise:enabled('coverNoise',state),
+   on_linkNoise:enabled('linkNoise',state),noiseLevel:page,noiseCoverLevel:cover,noiseFps:fps}
+}
+const grainStamp=state=>JSON.stringify(grainSnapshot(state));
+function localGrain(){
+ const record=get(grainKey,null);
+ // A different published setting supersedes an older local preview.
+ if(record?.base!==grainStamp(original)||!record.settings||typeof record.settings!=='object')return null;
+ const settings=grainSnapshot(record.settings);
+ if(grainStamp(settings)===record.base)return null;
+ return settings
+}
+function saveLocalGrain(source){
+ const base=grainStamp(original),settings=grainSnapshot(source);
+ try{
+   localStorage.setItem(grainKey,JSON.stringify({base,settings}));
+   return true
+ }catch{return false}
+}
+function refreshPublicGrain(){
+ if(!preview&&data===original&&$('#home .heroArt'))applyTexture()
+}
+addEventListener('storage',e=>{if(!e.key||e.key===grainKey)refreshPublicGrain()});
+addEventListener('pageshow',e=>{if(e.persisted)refreshPublicGrain()});
 function applyTexture(state=data,root=app){
+ if(root===app&&!preview&&state===original&&!new URLSearchParams(location.search).has('published')){
+   state=localGrain()||state
+ }
  const layers=root.querySelectorAll('.grainLayer');
  if(!layers.length)return;
+ if(!enabled('noise',state)){
+   for(const layer of layers)layer.hidden=true;
+   return
+ }
  if(!televisionTexture){
    const tile=document.createElement('canvas');
    tile.width=tile.height=251;
@@ -135,7 +171,7 @@ function applyTexture(state=data,root=app){
  for(const layer of layers){
    const cover=layer.dataset.grain==='cover';
    const level=cover?settings.cover:settings.page;
-   layer.hidden=!enabled('noise',state)||(cover&&!enabled('coverNoise',state))||level===0;
+   layer.hidden=(cover&&!enabled('coverNoise',state))||level===0;
    if(!layer.style.backgroundImage)layer.style.backgroundImage=televisionTexture;
    layer.style.opacity=String(level/100);
    layer.style.setProperty('--noise-period',10/settings.fps+'s')
